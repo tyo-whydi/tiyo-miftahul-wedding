@@ -90,13 +90,25 @@ header nav{font-size:13px!important;color:#55564f}
 </style>
 <style>
 .cover-card{transition:transform .8s ease}.cover.closed .cover-card{transform:scale(1.12) translateY(-24px)}
-#mode{position:fixed;left:14px;bottom:76px;z-index:50;width:42px;height:42px;border-radius:50%;background:#fbf8f1;border:1px solid #c5a880;color:#2E312E}
-@media(min-width:768px){#mode{bottom:16px}}
+#mode{position:absolute;right:104px;top:16px;z-index:50;width:42px;height:42px;border-radius:50%;background:#fbf8f1;border:1px solid #c5a880;color:#2E312E}
+@media(min-width:768px){#mode{position:fixed;left:14px;right:auto;top:auto;bottom:16px}}
 html.dark body,html.dark main section:not(#photobooth),html.dark footer{background:#1c201b!important;color:#f0ece2!important}
 html.dark main :is([class*="bg-[#fbf8f1]"],.note-card,input,select,textarea,#guestbookForm){background:#272c25!important;color:#f0ece2!important}
 html.dark main section:not(#photobooth) :is(p,li,h2,h3,em,figcaption){color:#f0ece2!important}
 html.dark header,html.dark header nav{color:#f0ece2!important}
 @media(prefers-reduced-motion:reduce){.cover-card{transition:none}}
+</style>
+<style>
+@media(max-width:767px){
+ #home,#story,#photobooth,#rsvp{text-align:center}
+ #home p.flex,#story p.flex{justify-content:center}
+ #story ol{margin-inline:auto;border:0;padding:0}
+ #story p,#photobooth p,#rsvp p{margin-inline:auto}
+ #photobooth .flex-wrap,#photobooth .flex.gap-2{justify-content:center}
+ #rsvpForm label,#noteTrack{text-align:left}
+ #guestbook .justify-between{justify-content:center;text-align:center}
+ input,select,textarea{font-size:16px!important}
+}
 </style>
 </head>
 <body class="antialiased">

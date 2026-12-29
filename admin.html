@@ -9,7 +9,35 @@
 body{font-family:'DM Sans',sans-serif;background:#f6f4ed;color:#292820}.serif{font-family:'Cormorant Garamond',serif}
 .navbtn{display:flex;align-items:center;gap:11px;width:100%;padding:11px 13px;border-radius:8px;text-align:left;font-size:12px;color:#d7dfd1}
 .navbtn.active,.navbtn:hover{background:#485a43;color:white}.field{width:100%;border:1px solid #d8d3c5;background:#fffefa;border-radius:7px;padding:10px 12px;font-size:12px;outline:none}.field:focus{border-color:#75816d;box-shadow:0 0 0 2px #75816d20}.btn{background:#71806b;color:white;border-radius:7px;padding:10px 15px;font-size:11px}.btn:hover{background:#53634e}.btn2{border:1px solid #d8d3c5;border-radius:7px;padding:9px 13px;font-size:11px}.panel{background:#fffefa;border:1px solid #e1dccf;border-radius:12px}.muted{color:#817e73}.tab{display:none}.tab.active{display:block}.stat{background:#f1eee5;border-radius:10px;padding:16px}
-</style></head>
+
+:root{color-scheme:light}
+body{background:#FAF7F2;color:#2E312E;font-family:'Plus Jakarta Sans','DM Sans',sans-serif}
+#loginView{background:radial-gradient(circle at 20% 15%,#C5A88040,transparent 45%),radial-gradient(circle at 85% 85%,#7C8B7B55,transparent 50%),#FAF7F2}
+.panel{border-color:#C5A88066;border-radius:18px;box-shadow:0 10px 30px #2e312e0d}
+.stat{background:#fffdf9;border:1px solid #C5A88066;border-radius:16px;text-align:center}
+.btn,.btn2{min-height:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.btn{background:#66775F;padding-inline:20px}.btn2{border-color:#C5A880;padding-inline:16px}
+.field{min-height:46px;border-radius:12px;font-size:16px}
+aside{background:#363E33!important}
+table{width:100%;border-collapse:collapse}
+@media(max-width:1023px){
+ main>div.lg\:hidden{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px;background:#363E33;overflow:visible}
+ main>div.lg\:hidden .navbtn{justify-content:center;min-height:44px;padding:6px 2px}
+ main>header{padding:12px 16px}
+}
+@media(max-width:639px){
+ #tab-overview .grid.sm\:grid-cols-3{grid-template-columns:repeat(3,1fr);gap:8px}
+ #tab-overview .stat{padding:12px 6px}
+ .tab .btn,.tab .btn2{width:100%}
+ #pageTitle{font-size:24px}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{display:none}
+ tbody tr{border:1px solid #C5A88066;border-radius:14px;padding:10px 12px;margin:0 0 10px;background:#fffdf9}
+ tbody td{padding:4px 0!important;text-align:left!important;border:0!important;overflow-wrap:anywhere}
+ tbody td[data-label]::before{content:attr(data-label);display:block;font-size:10px;color:#817e73}
+}
+</style><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
 <body>
 <div id="loginView" class="min-h-screen grid place-items-center p-5">
  <div class="panel w-full max-w-md p-8 shadow-sm">
@@ -123,4 +151,8 @@ $('#logoutBtn').onclick=signOut;$('#mobileLogout').onclick=signOut;$('#refreshRs
  db.auth.onAuthStateChange((_event,session)=>{if(session){$('#loginView').classList.add('hidden');$('#appView').classList.remove('hidden')}});
  $('#loginForm').onsubmit=async e=>{e.preventDefault();$('#loginError').textContent='';const {error}=await db.auth.signInWithPassword({email:$('#email').value,password:$('#password').value});if(error)$('#loginError').textContent=error.message;else{location.reload()}};
 })();
-</script></body></html>
+</script><script>
+const label=()=>document.querySelectorAll('table').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>{if(h[i]&&c.dataset.label!==h[i])c.dataset.label=h[i];}));});
+new MutationObserver(label).observe(document.body,{childList:true,subtree:true});label();
+</script>
+</body></html>

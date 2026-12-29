@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f6f0">
+  <title>Tiyo &amp; Miftahul — The Wedding</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { paper:'#f8f6f0', sand:'#efecdf', ink:'#292820', olive:'#344431', sage:'#75816d', line:'#d8d3c5' },
+        fontFamily: { serif:['Cormorant Garamond','Georgia','serif'], sans:['DM Sans','Arial','sans-serif'] }
+      }}
+    }
+  </script>
+  <style>
+    :root{--paper:#f8f6f0;--sand:#efecdf;--ink:#292820;--olive:#344431;--line:#d8d3c5}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300}
+    .serif{font-family:'Cormorant Garamond',Georgia,serif}
+    .eyebrow{font-size:9px;letter-spacing:.24em;text-transform:uppercase}
+    .thin-line{height:1px;background:var(--line)}
+    .photo{object-fit:cover;display:block;width:100%;height:100%;filter:saturate(.72)}
+    .arch{border-radius:48% 48% 0 0 / 34% 34% 0 0}
+    .frame{border:1px solid #d5d0c2;padding:5px;background:#fbfaf6}
+    .btn{display:inline-flex;align-items:center;gap:12px;background:#74816e;color:white;padding:11px 17px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;transition:.25s}
+    .btn:hover{background:#52634d}
+    .btn-outline{border:1px solid rgba(255,255,255,.42);padding:9px 13px;color:white;font-size:9px;letter-spacing:.1em}
+    .note-card{background:#fbf9f2;border:1px solid #d7d1c1;min-height:178px;padding:15px 16px;display:flex;flex-direction:column}
+    .note-track{scrollbar-width:thin;scrollbar-color:#b9b4a7 transparent}
+    .note-track::-webkit-scrollbar{height:4px}.note-track::-webkit-scrollbar-thumb{background:#b9b4a7}
+    .cover{position:fixed;inset:0;z-index:100;background:#f2eee4;display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+    .cover.closed{opacity:0;visibility:hidden;pointer-events:none}
+    .cover-card{width:min(88vw,440px);min-height:570px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 28px;background:linear-gradient(145deg,#f9f6ee,#e9e3d5);box-shadow:0 20px 70px #453e2a1c;border:1px solid #d8d0c0}
+    .cover-card:before,.cover-card:after{content:"";position:absolute;inset:12px;border:1px solid #d8d0c0;pointer-events:none}
+    .cover-card:after{inset:18px;border-color:#e4ded1}
+    .seal{width:58px;height:58px;border-radius:50%;background:#71806b;color:white;display:grid;place-items:center;font-family:'Cormorant Garamond';font-size:21px;margin:28px auto;box-shadow:0 4px 14px #34443130}
+    .camera-stage{position:relative;background:#1e291e;overflow:hidden;aspect-ratio:4/3}
+    #cameraVideo{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+    #photoCanvas{display:none;width:100%;height:100%;object-fit:cover}
+    .camera-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#d8ddcf;text-align:center;padding:20px}
+    .filter-natural{filter:none}.filter-warm{filter:sepia(.28) saturate(1.15) contrast(1.04)}.filter-bw{filter:grayscale(1) contrast(1.08)}
+    .countdown-pill{box-shadow:0 7px 22px #00000012}
+    .link-admin{position:fixed;right:16px;bottom:16px;z-index:80}
+    .link-admin-panel{position:fixed;right:16px;bottom:72px;z-index:81;width:min(440px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;background:#fbfaf6;border:1px solid #d8d3c5;box-shadow:0 18px 60px #201d1530}
+    .admin-field{width:100%;border:1px solid #d8d3c5;background:#fffefa;padding:10px 12px;font-size:12px;outline:none}
+    .admin-field:focus{border-color:#75816d}
+    .generated-link{overflow-wrap:anywhere;font-size:10px;color:#52634d}
+    @media(min-width:768px){.note-card{min-height:190px}}
+    @media(max-width:767px){
+      .hero-title{font-size:clamp(55px,15vw,78px);line-height:.82}
+      .mobile-gutter{padding-left:24px;padding-right:24px}
+      .note-card{min-height:210px}
+      .cover-card{min-height:530px}
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Amplop pembuka -->
+  <div id="cover" class="cover">
+    <div class="cover-card">
+      <p class="eyebrow text-stone-500">The wedding invitation of</p>
+      <div class="serif text-5xl mt-5 leading-none">Tiyo <span class="italic">&amp;</span><br>Miftahul</div>
+      <div class="seal">T/M</div>
+      <p class="eyebrow text-stone-500 mb-2">Kepada Yth.</p>
+      <h2 id="guestName" class="serif text-2xl">Tamu Undangan</h2>
+      <p class="text-xs text-stone-500 mt-3">Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
+      <button id="openInvitation" class="btn mt-8">Buka Undangan <span>↗</span></button>
+      <p class="eyebrow text-stone-400 mt-8">20 · 12 · 2026</p>
+    </div>
+  </div>
+
+  <audio id="weddingMusic" src="./music.mp3" loop preload="none"></audio>
+  <header class="absolute top-0 left-0 right-0 z-20 px-6 md:px-[7.2%] h-[58px] flex items-center justify-between">
+    <a href="#home" class="serif text-xl tracking-[.18em]">T/M</a>
+    <nav class="hidden md:flex gap-8 text-[9px] text-stone-600">
+      <a href="#story" class="hover:text-black">Our Story</a><a href="#wedding" class="hover:text-black">The Wedding</a><a href="#photobooth" class="hover:text-black">Photobooth</a><a href="#guestbook" class="hover:text-black">Guestbook</a>
+    </nav>
+    <a href="#rsvp" class="border border-stone-300 px-3 py-1.5 text-[8px] tracking-[.18em]">RSVP</a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="min-h-[590px] md:min-h-[580px] flex items-center pt-20 pb-14">
+      <div class="w-full max-w-[1180px] mx-auto px-6 md:px-[7.2%] grid md:grid-cols-[1fr_1fr] gap-10 md:gap-12 items-center">
+        <div class="md:pt-5">
+          <div class="flex items-center gap-3 mb-5"><span class="w-5 h-px bg-stone-400"></span><span class="eyebrow text-stone-600">The wedding of</span></div>
+          <h1 class="serif hero-title text-[76px] md:text-[82px] leading-[.83] tracking-[-.045em]">TIYO &amp;<br>MIFTAHUL</h1>
+          <p class="text-[10px] tracking-[.34em] mt-7 text-stone-700">20 . 12 . 2026</p>
+          <p class="text-[11px] text-stone-600 mt-2">Together with our families, we invite you to celebrate.</p>
+          <a href="#rsvp" class="btn mt-5">RSVP <span>→</span></a>
+        </div>
+        <div class="relative max-w-[390px] w-full mx-auto md:ml-auto md:mr-0">
+          <div class="absolute -inset-2 border border-[#d9d3c6] arch"></div>
+          <div class="relative arch overflow-hidden h-[390px] md:h-[410px]">
+            <img class="photo" alt="Tiyo dan Miftahul" src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=900&q=85">
+          </div>
+          <div class="countdown-pill absolute -bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-[#fbfaf6] px-5 py-3 flex gap-5 whitespace-nowrap">
+            <div class="text-center"><b id="days" class="serif text-lg font-normal block leading-none">00</b><span class="text-[7px]">Days</span></div>
+            <div class="text-center"><b id="hours" class="serif text-lg font-normal block leading-none">00</b><span class="text-[7px]">Hours</span></div>
+            <div class="text-center"><b id="minutes" class="serif text-lg font-normal block leading-none">00</b><span class="text-[7px]">Minutes</span></div>
+            <div class="text-center"><b id="seconds" class="serif text-lg font-normal block leading-none">00</b><span class="text-[7px]">Seconds</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section id="story" class="bg-sand py-20 md:py-24">
+      <div class="max-w-[1180px] mx-auto px-6 md:px-[7.2%] grid md:grid-cols-[.9fr_1.8fr] gap-12 md:gap-16 items-center">
+        <div>
+          <p class="eyebrow mb-5">01 / Our story</p>
+          <h2 class="serif text-5xl md:text-[56px] leading-[.9]">A life,<br><em class="text-[#68745f]">together.</em></h2>
+          <p class="eyebrow mt-7 text-stone-500">2021 - 2026</p>
+          <p class="text-[11px] leading-[1.8] text-stone-600 mt-4 max-w-[260px]">What began in 2021 became a life built in small moments: long conversations, ordinary afternoons, and the quiet joy of having someone to share them with.</p>
+          <p class="text-[11px] leading-[1.8] text-stone-600 mt-3 max-w-[260px]">Five years later, we get to celebrate the next chapter with the people we love most.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 md:gap-4 items-center">
+          <figure class="frame h-[300px] md:h-[390px]"><img class="photo" alt="Our story" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85"><figcaption class="eyebrow text-[7px] mt-2">01 / The garden</figcaption></figure>
+          <div class="grid gap-3 md:gap-4">
+            <figure class="frame h-[143px] md:h-[184px]"><img class="photo" alt="A moment together" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=85"><figcaption class="eyebrow text-[7px] mt-2">02 / One film</figcaption></figure>
+            <figure class="frame h-[143px] md:h-[184px]"><img class="photo" alt="The little things" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=85"><figcaption class="eyebrow text-[7px] mt-2">03 / The little things</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUPLE & EVENT -->
+    <section id="wedding" class="py-16 md:py-20">
+      <div class="max-w-[900px] mx-auto px-6 text-center">
+        <p class="eyebrow mb-3">02 / The couple</p>
+        <h2 class="serif text-4xl md:text-[44px]">Meet us at the altar</h2>
+        <div class="flex justify-center gap-10 md:gap-24 mt-7">
+          <div class="w-[125px] md:w-[155px]">
+            <div class="arch overflow-hidden border border-[#d8d2c4] p-1 h-[155px] md:h-[190px]"><img class="photo arch" alt="Tiyo Wahyudi" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=85"></div>
+            <p class="eyebrow text-[7px] mt-2">The groom</p><h3 class="serif text-2xl md:text-[27px] mt-1">Tiyo Wahyudi</h3>
+          </div>
+          <div class="w-[125px] md:w-[155px]">
+            <div class="arch overflow-hidden border border-[#d8d2c4] p-1 h-[155px] md:h-[190px]"><img class="photo arch" alt="Miftahul Jannah" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=85"></div>
+            <p class="eyebrow text-[7px] mt-2">The bride</p><h3 class="serif text-2xl md:text-[27px] mt-1">Miftahul Jannah</h3>
+          </div>
+        </div>
+        <div class="thin-line mt-9 mb-5 max-w-[650px] mx-auto"></div>
+        <p class="eyebrow mb-2">The wedding day</p><h2 class="serif italic text-4xl">The day at a glance</h2>
+        <div class="grid grid-cols-2 max-w-[600px] mx-auto mt-5">
+          <div class="pr-5 border-r border-[#e0dbd0]"><p class="eyebrow text-[8px]">01 / The ceremony</p><h3 class="serif text-3xl">Akad Nikah</h3><p class="text-[9px] text-stone-600">08.00 WIB</p></div>
+          <div class="pl-5"><p class="eyebrow text-[8px]">02 / The celebration</p><h3 class="serif text-3xl">Reception</h3><p class="text-[9px] text-stone-600">11.00 WIB</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTOBOOTH -->
+    <section id="photobooth" class="bg-olive text-[#f5f1e8] py-14 md:py-16">
+      <div class="max-w-[1050px] mx-auto px-6 md:px-10 grid md:grid-cols-[1.1fr_.9fr] gap-10 md:gap-14 items-center">
+        <div class="bg-[#f8f6f0] p-2 text-[#292820] max-w-[440px] mx-auto w-full shadow-xl">
+          <div class="camera-stage" id="cameraStage">
+            <video id="cameraVideo" autoplay muted playsinline class="hidden"></video>
+            <canvas id="photoCanvas"></canvas>
+            <div id="cameraPlaceholder" class="camera-placeholder"><div><div class="text-4xl mb-3">⌁</div><p class="eyebrow">Camera preview</p><p class="text-xs mt-2 opacity-70">Aktifkan kamera untuk mengambil foto</p></div></div>
+            <span class="absolute top-3 left-3 bg-black/50 text-white text-[7px] tracking-[.2em] px-2 py-1">CAMERA PREVIEW</span>
+            <span class="absolute top-3 right-3 text-white">⌜</span><span class="absolute bottom-3 left-3 text-white">⌞</span><span class="absolute bottom-3 right-3 text-white">⌟</span>
+          </div>
+          <div class="flex justify-between items-center pt-2 px-1"><span class="serif italic text-xl">Tiyo &amp; Miftahul</span><span class="eyebrow text-[7px]">20 . 12 . 2026</span></div>
+        </div>
+        <div>
+          <p class="eyebrow mb-3">03 / Photobooth studio</p>
+          <h2 class="serif text-5xl leading-[.9]">A little keepsake</h2>
+          <p class="text-[10px] leading-[1.8] text-[#d8ddcf] mt-4 max-w-[290px]">Step into the frame, try a film-inspired filter, and take a little of the celebration home.</p>
+          <p class="eyebrow text-[8px] mt-5 mb-2">Filter</p>
+          <div class="flex flex-wrap gap-2">
+            <button data-filter="natural" class="filter-btn rounded-full border border-white/40 px-3 py-1.5 text-[8px] bg-[#f2eee4] text-[#344431]">Natural</button>
+            <button data-filter="warm" class="filter-btn rounded-full border border-white/40 px-3 py-1.5 text-[8px]">Warm Film</button>
+            <button data-filter="bw" class="filter-btn rounded-full border border-white/40 px-3 py-1.5 text-[8px]">Classic B&amp;W</button>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-5">
+            <button id="startCamera" class="bg-[#f8f6f0] text-[#344431] px-4 py-2.5 text-[9px]">◎ &nbsp; Start Camera</button>
+            <button id="capturePhoto" class="btn-outline">◉ &nbsp; Capture</button>
+            <a id="downloadPhoto" class="btn-outline opacity-40 pointer-events-none" download="Tiyo-Miftahul-Photobooth.png">↓ &nbsp; Download</a>
+          </div>
+          <p id="cameraStatus" class="text-[9px] text-[#d8ddcf] mt-3 min-h-4" aria-live="polite">Izinkan akses kamera saat browser memintanya.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP + GUESTBOOK -->
+    <section id="rsvp" class="py-16 md:py-20">
+      <div class="max-w-[1050px] mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-[.85fr_1.5fr] gap-8 md:gap-14 items-center">
+          <div><p class="eyebrow mb-4">04 / Kindly reply</p><h2 class="serif text-5xl leading-[.9]">Will you join us?</h2><p class="text-[10px] leading-[1.8] text-stone-600 mt-4 max-w-[260px]">We would love to celebrate with you. Let us know if you can make it, and leave a note for us if you'd like.</p></div>
+          <form id="rsvpForm" class="grid sm:grid-cols-2 gap-3">
+            <label class="text-[9px]">Full name<input required name="name" placeholder="First and last name" class="block w-full mt-1 bg-transparent border border-[#d8d3c5] px-2 py-2 text-[10px] outline-none focus:border-[#75816d]"></label>
+            <label class="text-[9px]">Attendance<select name="attendance" class="block w-full mt-1 bg-transparent border border-[#d8d3c5] px-2 py-[9px] text-[10px] outline-none w-full"><option value="" selected disabled>Select your response</option><option>Hadir</option><option>Tidak dapat hadir</option></select></label>
+            <label class="text-[9px] sm:col-span-2">Note for the couple<textarea name="note" rows="2" placeholder="Share a wish or a favorite memory..." class="block w-full mt-1 bg-transparent border border-[#d8d3c5] px-2 py-2 text-[10px] outline-none focus:border-[#75816d] resize-y"></textarea></label>
+            <div class="sm:col-span-2"><button class="btn" type="submit">Send RSVP <span>→</span></button><p id="rsvpStatus" class="text-[9px] text-stone-500 mt-2" aria-live="polite">Form demo — hubungkan ke Google Sheets/API untuk menyimpan jawaban.</p></div>
+          </form>
+        </div>
+        <div class="thin-line my-10"></div>
+        <div id="guestbook">
+          <div class="flex items-end justify-between gap-4 mb-5"><div><p class="eyebrow mb-2">05 / The guestbook</p><h2 class="serif italic text-5xl">Love notes</h2></div><p id="noteRange" class="text-[8px] text-stone-500">01–10 of 30 notes</p></div>
+          <div id="noteTrack" class="note-track flex gap-3 overflow-x-auto snap-x snap-mandatory pb-3"></div>
+          <form id="guestbookForm" class="mt-6 border border-[#d8d3c5] bg-[#fbf9f2] p-4 grid sm:grid-cols-[.8fr_1.5fr_auto] gap-3 items-end">
+            <label class="text-[9px]">Nama<input name="guest_name" required maxlength="120" class="block w-full mt-1 bg-transparent border border-[#d8d3c5] px-2 py-2 text-[10px]" placeholder="Nama Anda"></label>
+            <label class="text-[9px]">Ucapan<textarea name="message" required maxlength="1500" rows="2" class="block w-full mt-1 bg-transparent border border-[#d8d3c5] px-2 py-2 text-[10px]" placeholder="Tulis doa dan ucapan..."></textarea></label>
+            <button class="btn" type="submit">Kirim Ucapan →</button>
+            <p id="guestbookStatus" class="sm:col-span-3 text-[9px] text-stone-500" aria-live="polite">Ucapan akan tampil setelah disetujui oleh admin.</p>
+          </form>
+          <div class="flex justify-center items-center gap-1.5 mt-5" id="pagination">
+            <button id="prevPage" class="border border-[#d8d3c5] px-3 py-1.5 text-[9px]">‹ Prev</button>
+            <div id="pageNumbers" class="flex gap-1.5"></div>
+            <button id="nextPage" class="border border-[#d8d3c5] px-3 py-1.5 text-[9px]">Next ›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#eee8da] py-8 text-center"><p class="serif italic text-3xl">Tiyo &amp; Miftahul</p><p class="eyebrow text-stone-500 mt-2">20 · 12 · 2026</p><p class="text-[8px] text-stone-400 mt-4">Made with love</p></footer>
+
+
+  <!-- Pengelola link tamu: tampil hanya jika URL dibuka dengan ?admin=1 -->
+  <div id="linkAdmin" class="hidden link-admin">
+    <button id="toggleLinkAdmin" class="btn shadow-lg">Buat Link Tamu <span>↗</span></button>
+  </div>
+  <section id="linkAdminPanel" class="link-admin-panel hidden p-5" aria-label="Pembuat link undangan">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="eyebrow text-stone-500">Private tools / Admin</p>
+        <h2 class="serif text-3xl mt-1">Buat link undangan</h2>
+        <p class="text-[10px] text-stone-500 mt-1 leading-relaxed">Buat tautan personal untuk setiap tamu. Nama akan tampil otomatis pada amplop undangan.</p>
+      </div>
+      <button id="closeLinkAdmin" class="text-xl leading-none px-2" aria-label="Tutup">×</button>
+    </div>
+    <div class="mt-5">
+      <label class="eyebrow text-stone-600" for="baseInviteUrl">Alamat website undangan</label>
+      <input id="baseInviteUrl" class="admin-field mt-2" type="url" placeholder="https://domainkamu.com/">
+      <p id="hostingHint" class="text-[9px] text-amber-700 mt-2 leading-relaxed"></p>
+    </div>
+    <div class="mt-4">
+      <label class="eyebrow text-stone-600" for="guestNamesInput">Nama tamu (satu nama per baris)</label>
+      <textarea id="guestNamesInput" class="admin-field mt-2 min-h-[112px]" placeholder="Andi Saputra&#10;Budi Santoso&#10;Siti Aulia"></textarea>
+    </div>
+    <div class="flex flex-wrap gap-2 mt-3">
+      <button id="generateGuestLinks" class="btn">Generate Link <span>→</span></button>
+      <button id="clearGuestLinks" class="border border-stone-300 px-3 py-2 text-[9px]">Bersihkan</button>
+    </div>
+    <div id="generatedLinksWrap" class="hidden mt-5">
+      <div class="flex justify-between items-center gap-3">
+        <p class="eyebrow text-stone-600">Hasil link tamu</p>
+        <button id="copyAllGuestLinks" class="text-[9px] underline underline-offset-4">Salin semua link</button>
+      </div>
+      <div id="generatedLinks" class="mt-2 divide-y divide-stone-200 border-y border-stone-200"></div>
+      <p id="linkAdminStatus" class="text-[9px] text-stone-500 mt-3" aria-live="polite"></p>
+    </div>
+    <p class="text-[9px] text-stone-400 mt-5 leading-relaxed">Catatan: panel ini hanya muncul dengan parameter <code>?admin=1</code>. Ini bukan sistem login atau pengamanan admin.</p>
+  </section>
+
+<script>
+  // Nama tamu dari URL: ?to=Nama%20Tamu
+  const params = new URLSearchParams(location.search);
+  const guest = params.get('to');
+  if (guest) document.getElementById('guestName').textContent = guest.replace(/\+/g,' ').trim();
+
+  // Audio baru diputar setelah interaksi pengguna (aturan autoplay browser).
+  const music = document.getElementById('weddingMusic');
+  document.getElementById('openInvitation').addEventListener('click', async () => {
+    document.getElementById('cover').classList.add('closed');
+    try { await music.play(); } catch(e) { console.info('Audio belum dapat diputar:', e); }
+  });
+
+  // Countdown menuju tanggal acara.
+  function updateCountdown(){
+    const target = new Date('2026-12-20T08:00:00+07:00').getTime();
+    let diff = Math.max(0,target-Date.now());
+    const values = [Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
+    ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,'0'));
+  }
+  updateCountdown(); setInterval(updateCountdown,1000);
+
+  // Photobooth: camera, live filters, capture and download.
+  const video = document.getElementById('cameraVideo');
+  const canvas = document.getElementById('photoCanvas');
+  const ctx = canvas.getContext('2d');
+  const placeholder = document.getElementById('cameraPlaceholder');
+  const statusText = document.getElementById('cameraStatus');
+  const downloadLink = document.getElementById('downloadPhoto');
+  let stream = null, selectedFilter = 'natural', captured = false;
+  const filterCss = {natural:'none',warm:'sepia(.28) saturate(1.15) contrast(1.04)',bw:'grayscale(1) contrast(1.08)'};
+  async function startCamera(){
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      statusText.textContent='Browser tidak mendukung kamera. Buka halaman melalui HTTPS atau localhost.'; return;
+    }
+    try{
+      stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});
+      video.srcObject=stream; video.classList.remove('hidden'); canvas.style.display='none'; placeholder.style.display='none';
+      await video.play(); statusText.textContent='Kamera aktif. Pilih filter lalu tekan Capture.';
+    }catch(err){ statusText.textContent='Kamera tidak dapat diakses. Periksa izin kamera dan pastikan situs memakai HTTPS/localhost.'; }
+  }
+  document.getElementById('startCamera').addEventListener('click',startCamera);
+  document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    selectedFilter=btn.dataset.filter;
+    video.style.filter=filterCss[selectedFilter];
+    document.querySelectorAll('.filter-btn').forEach(b=>{b.classList.remove('bg-[#f2eee4]','text-[#344431]');});
+    btn.classList.add('bg-[#f2eee4]','text-[#344431]');
+  }));
+  document.getElementById('capturePhoto').addEventListener('click',()=>{
+    if(!stream || video.readyState<2){statusText.textContent='Aktifkan kamera terlebih dahulu.';return;}
+    const w=video.videoWidth||1280,h=video.videoHeight||960;
+    canvas.width=w;canvas.height=h;
+    ctx.save();ctx.translate(w,0);ctx.scale(-1,1);
+    ctx.filter=filterCss[selectedFilter];ctx.drawImage(video,0,0,w,h);ctx.restore();
+    // Bingkai tipis ala foto cetak.
+    ctx.filter='none';ctx.fillStyle='rgba(248,246,240,.94)';ctx.fillRect(0,h-44,w,44);
+    ctx.fillStyle='#292820';ctx.font=`italic ${Math.max(20,w*.035)}px Georgia`;ctx.fillText('Tiyo & Miftahul',18,h-15);
+    ctx.font=`${Math.max(10,w*.012)}px Arial`;ctx.textAlign='right';ctx.fillText('20 . 12 . 2026',w-18,h-17);ctx.textAlign='left';
+    video.classList.add('hidden');canvas.style.display='block';canvas.style.objectFit='cover';
+    const data=canvas.toDataURL('image/png');downloadLink.href=data;downloadLink.classList.remove('opacity-40','pointer-events-none');
+    captured=true;statusText.textContent='Foto berhasil diambil. Tekan Download untuk menyimpan.';
+  });
+
+  // Guestbook: 30 contoh ucapan, 10 ucapan per halaman.
+  const notes = [
+    ['Anisa Putri','Wishing you a lifetime of ordinary days made extraordinary by having each other.'],
+    ['Rizky Pratama','Barakallah laka. May your home always be filled with laughter, kindness, and faith.'],
+    ['Siti Rahma','So happy to celebrate this new chapter with you. Here’s to a beautiful life together.'],
+    ['Dimas Saputra','Semoga cinta kalian selalu tumbuh, saling menguatkan dalam setiap langkah.'],
+    ['Nadia Aulia','May every little moment become a lovely memory. Selamat menempuh hidup baru!'],
+    ['Fajar Ramadhan','Selamat untuk Tiyo dan Miftahul. Semoga sakinah, mawaddah, warahmah.'],
+    ['Putri Amelia','Wishing you endless joy, patience, and a lifetime of choosing each other.'],
+    ['Andi Kurniawan','A beautiful beginning for two wonderful people. Bahagia selalu, ya!'],
+    ['Rani Oktavia','May your days be gentle, your hearts be brave, and your love stay true.'],
+    ['Bagas Firmansyah','Selamat menikah! Semoga selalu kompak dan penuh keberkahan.'],
+    ['Dewi Lestari','Semoga rumah tangganya dipenuhi cinta, tawa, dan keberkahan setiap hari.'],
+    ['Arif Hidayat','Congratulations! Keep growing together and make every season meaningful.'],
+    ['Maya Salsabila','So proud and happy for you both. Sending warm hugs and best wishes!'],
+    ['Rafi Maulana','Semoga menjadi pasangan yang saling menjaga hingga akhir hayat.'],
+    ['Intan Permata','A new adventure begins. May it be kinder and more beautiful than you imagine.'],
+    ['Yoga Pratama','Barakallah, semoga segala urusan kalian dimudahkan selalu.'],
+    ['Ayu Wulandari','May your love be a safe place to return to, every single day.'],
+    ['Ilham Fauzi','Selamat berbahagia. Semoga selalu diberi kesehatan dan rezeki yang luas.'],
+    ['Citra Maharani','Here’s to forever, friendship, and all the small things that matter most.'],
+    ['Reza Firmansyah','Semoga selalu ada alasan untuk tersenyum bersama. Happy wedding!'],
+    ['Naufal Akbar','Wishing you a marriage filled with understanding and beautiful surprises.'],
+    ['Lina Marlina','Selamat menempuh hidup baru. Semoga cinta kalian tak pernah habis.'],
+    ['Hendra Wijaya','May your partnership be full of respect, laughter, and endless support.'],
+    ['Sarah Azzahra','Bahagia selalu untuk kalian berdua. Semoga menjadi keluarga yang diberkahi.'],
+    ['Doni Setiawan','Two hearts, one journey. Selamat membangun cerita indah bersama!'],
+    ['Vina Aprilia','Semoga setiap hari terasa seperti menemukan rumah dalam satu sama lain.'],
+    ['Rama Aditya','Congratulations to the lovely couple. All the best for your new chapter!'],
+    ['Nisa Khairunnisa','Semoga Allah menjaga cinta dan keluarga kecil kalian. Aamiin.'],
+    ['Kevin Alexander','Cheers to a lifetime of love, growth, and shared dreams.'],
+    ['Fitria Handayani','Selamat Tiyo & Miftahul! Semoga bahagia dunia akhirat.']
+  ];
+  const perPage=10;let currentPage=1;const totalPages=Math.ceil(notes.length/perPage);
+  const track=document.getElementById('noteTrack');
+  function renderNotes(){
+    const start=(currentPage-1)*perPage,items=notes.slice(start,start+perPage);
+    track.innerHTML=items.map((n,i)=>`<article class="note-card snap-start shrink-0 w-[88%] sm:w-[48%] md:w-[calc((100%-24px)/3)]"><div class="flex justify-between items-center eyebrow text-[7px] text-stone-500"><span>With love</span><span>${String(start+i+1).padStart(2,'0')}</span></div><p class="serif italic text-[20px] leading-[1.08] mt-4">“${n[1]}”</p><span class="text-[8px] text-stone-600 mt-auto pt-5">${n[0]}</span></article>`).join('');
+    document.getElementById('noteRange').textContent=`${String(start+1).padStart(2,'0')}–${String(start+items.length).padStart(2,'0')} of ${notes.length} notes`;
+    document.getElementById('pageNumbers').innerHTML=Array.from({length:totalPages},(_,i)=>`<button data-page="${i+1}" class="page-btn border px-2.5 py-1.5 text-[9px] ${i+1===currentPage?'bg-[#75816d] text-white border-[#75816d]':'border-[#d8d3c5]'}">${i+1}</button>`).join('');
+    document.getElementById('prevPage').disabled=currentPage===1;document.getElementById('nextPage').disabled=currentPage===totalPages;
+    document.getElementById('prevPage').classList.toggle('opacity-40',currentPage===1);document.getElementById('nextPage').classList.toggle('opacity-40',currentPage===totalPages);
+    track.scrollLeft=0;
+    document.querySelectorAll('.page-btn').forEach(b=>b.addEventListener('click',()=>{currentPage=Number(b.dataset.page);renderNotes();}));
+  }
+  document.getElementById('prevPage').addEventListener('click',()=>{if(currentPage>1){currentPage--;renderNotes();}});
+  document.getElementById('nextPage').addEventListener('click',()=>{if(currentPage<totalPages){currentPage++;renderNotes();}});
+  renderNotes();
+
+  // Link manager pribadi. Aktif hanya pada URL yang mengandung ?admin=1.
+  (function initGuestLinkManager(){
+    const query = new URLSearchParams(location.search);
+    if (query.get('admin') !== '1') return;
+
+    const admin = document.getElementById('linkAdmin');
+    const panel = document.getElementById('linkAdminPanel');
+    const baseInput = document.getElementById('baseInviteUrl');
+    const namesInput = document.getElementById('guestNamesInput');
+    const resultWrap = document.getElementById('generatedLinksWrap');
+    const resultList = document.getElementById('generatedLinks');
+    const status = document.getElementById('linkAdminStatus');
+    admin.classList.remove('hidden');
+
+    const base = new URL(location.href);
+    base.search = '';
+    base.hash = '';
+    baseInput.value = base.protocol === 'file:' ? '' : base.href;
+    document.getElementById('hostingHint').textContent =
+      base.protocol === 'file:'
+        ? 'Anda sedang membuka file langsung dari komputer. Upload ke hosting terlebih dahulu, lalu tempel alamat HTTPS website di kolom ini.'
+        : 'Pastikan alamat ini adalah alamat website yang sudah online dan dapat dibuka tamu.';
+
+    document.getElementById('toggleLinkAdmin').addEventListener('click', () => panel.classList.toggle('hidden'));
+    document.getElementById('closeLinkAdmin').addEventListener('click', () => panel.classList.add('hidden'));
+
+    function buildLinks(){
+      const rawBase = baseInput.value.trim();
+      let url;
+      try {
+        url = new URL(rawBase);
+        if (!['http:','https:'].includes(url.protocol)) throw new Error('protocol');
+      } catch(e) {
+        status.textContent = 'Masukkan alamat website yang valid, diawali https:// atau http://.';
+        resultWrap.classList.remove('hidden');
+        resultList.innerHTML = '';
+        return;
+      }
+
+      const names = [...new Set(namesInput.value.split(/\n|,/).map(n => n.trim()).filter(Boolean))];
+      if (!names.length) {
+        status.textContent = 'Masukkan minimal satu nama tamu.';
+        resultWrap.classList.remove('hidden');
+        resultList.innerHTML = '';
+        return;
+      }
+
+      url.search = '';
+      url.hash = '';
+      const root = url.href;
+      const links = names.map(name => ({
+        name,
+        href: root + (root.includes('?') ? '&' : '?') + 'to=' + encodeURIComponent(name)
+      }));
+
+      resultList.innerHTML = links.map((item, index) => `
+        <div class="py-3 flex items-center gap-3">
+          <div class="min-w-0 flex-1">
+            <p class="text-[10px] font-medium text-stone-700">${index + 1}. ${escapeHtml(item.name)}</p>
+            <p class="generated-link mt-1">${escapeHtml(item.href)}</p>
+          </div>
+          <button type="button" class="copy-one border border-stone-300 px-3 py-2 text-[9px] shrink-0" data-link="${encodeURIComponent(item.href)}">Salin</button>
+        </div>`).join('');
+
+      resultWrap.classList.remove('hidden');
+      status.textContent = `${links.length} link berhasil dibuat. Link dapat disalin dan dibagikan melalui WhatsApp.`;
+      resultList.querySelectorAll('.copy-one').forEach(button => {
+        button.addEventListener('click', async () => {
+          const link = decodeURIComponent(button.dataset.link);
+          try {
+            await navigator.clipboard.writeText(link);
+            button.textContent = 'Tersalin';
+            setTimeout(() => button.textContent = 'Salin', 1500);
+          } catch(e) {
+            status.textContent = 'Clipboard tidak tersedia. Pilih dan salin link secara manual.';
+          }
+        });
+      });
+      document.getElementById('copyAllGuestLinks').onclick = async () => {
+        const all = links.map(x => `${x.name}\n${x.href}`).join('\n\n');
+        try {
+          await navigator.clipboard.writeText(all);
+          status.textContent = 'Semua link berhasil disalin.';
+        } catch(e) {
+          status.textContent = 'Clipboard tidak tersedia. Salin link satu per satu.';
+        }
+      };
+    }
+
+    function escapeHtml(value){
+      return value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+
+    document.getElementById('generateGuestLinks').addEventListener('click', buildLinks);
+    document.getElementById('clearGuestLinks').addEventListener('click', () => {
+      namesInput.value = '';
+      resultList.innerHTML = '';
+      resultWrap.classList.add('hidden');
+      status.textContent = '';
+    });
+  })();
+
+</script>
+
+<script>
+(async function connectWeddingBackend(){
+  if (!window.supabase || !window.SUPABASE_URL || window.SUPABASE_URL.includes('YOUR_PROJECT')) return;
+  const db = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+  window.weddingDb = db;
+  const getSetting = async (key) => {
+    const {data,error}=await db.from('site_settings').select('value').eq('key',key).maybeSingle();
+    return error ? null : data?.value;
+  };
+  const setText=(selector,value)=>{const el=document.querySelector(selector);if(el && value)el.textContent=value;};
+  try {
+    const settings = {};
+    const {data:rows}=await db.from('site_settings').select('key,value');
+    (rows||[]).forEach(r=>settings[r.key]=r.value);
+    setText('.hero-title', settings.hero_title || 'TIYO & MIFTAHUL');
+    setText('#wedding .serif.text-4xl', settings.couple_heading || 'Meet us at the altar');
+    if(settings.groom_name) setText('#wedding .flex.justify-center > div:nth-child(1) h3',settings.groom_name);
+    if(settings.bride_name) setText('#wedding .flex.justify-center > div:nth-child(2) h3',settings.bride_name);
+    if(settings.event_date) {
+      const d=new Date(settings.event_date+'T00:00:00');
+      const pretty=d.toLocaleDateString('id-ID',{day:'2-digit',month:'2-digit',year:'numeric'}).replaceAll('/',' . ');
+      document.querySelectorAll('#home .text-\\[10px\\].tracking-\\[.34em\\]').forEach(e=>e.textContent=pretty);
+      document.querySelectorAll('footer .eyebrow').forEach(e=>e.textContent=d.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}));
+    }
+    if(settings.akad_time) setText('#wedding .grid.grid-cols-2 > div:nth-child(1) p:last-child',settings.akad_time);
+    if(settings.reception_time) setText('#wedding .grid.grid-cols-2 > div:nth-child(2) p:last-child',settings.reception_time);
+    const photoMap = [
+      ['hero_photo','section#home img'],
+      ['story_photo_1','#story figure:nth-of-type(1) img'],
+      ['story_photo_2','#story figure:nth-of-type(2) img'],
+      ['story_photo_3','#story figure:nth-of-type(3) img'],
+      ['groom_photo','#wedding .flex.justify-center > div:nth-child(1) img'],
+      ['bride_photo','#wedding .flex.justify-center > div:nth-child(2) img']
+    ];
+    photoMap.forEach(([key,selector])=>{if(settings[key]){const el=document.querySelector(selector);if(el)el.src=settings[key];}});
+    if(settings.music_url){const audio=document.getElementById('weddingMusic');if(audio)audio.src=settings.music_url;}
+
+    // RSVP tersimpan ke database.
+    const form=document.getElementById('rsvpForm');
+    if(form) form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const fd=new FormData(form);
+      const guestName=String(fd.get('name')||'').trim();
+      const attendance=String(fd.get('attendance')||'');
+      if(!attendance){document.getElementById('rsvpStatus').textContent='Silakan pilih konfirmasi kehadiran.';return;}
+      const {error}=await db.from('rsvps').insert({
+        guest_name:guestName, attendance, note:String(fd.get('note')||'').trim(),
+        guest_token:new URLSearchParams(location.search).get('to')||null
+      });
+      document.getElementById('rsvpStatus').textContent=error?'Maaf, RSVP belum dapat disimpan. Silakan coba kembali.':'Terima kasih! Konfirmasi kehadiran berhasil dikirim.';
+      if(!error)form.reset();
+    },{once:true});
+
+    const guestbookForm=document.getElementById('guestbookForm');
+    if(guestbookForm) guestbookForm.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const fd=new FormData(guestbookForm);
+      const {error}=await db.from('guestbook').insert({guest_name:String(fd.get('guest_name')||'').trim(),message:String(fd.get('message')||'').trim(),approved:false});
+      document.getElementById('guestbookStatus').textContent=error?'Ucapan belum berhasil dikirim. Silakan coba lagi.':'Terima kasih! Ucapan dikirim dan menunggu persetujuan admin.';
+      if(!error)guestbookForm.reset();
+    });
+
+    // Ucapan yang sudah disetujui admin.
+    const {data:notes}=await db.from('guestbook').select('guest_name,message,created_at').eq('approved',true).order('created_at',{ascending:false}).limit(100);
+    if(notes?.length){
+      const list=notes.map(n=>[n.guest_name,n.message]);
+      const track=document.getElementById('noteTrack');
+      const range=document.getElementById('noteRange');
+      const pages=Math.ceil(list.length/10);let page=1;
+      const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      function draw(){
+        const chunk=list.slice((page-1)*10,page*10);
+        track.innerHTML=chunk.map((n,i)=>`<article class="note-card snap-start shrink-0 w-[88%] sm:w-[48%] md:w-[calc((100%-24px)/3)]"><div class="flex justify-between eyebrow text-[7px] text-stone-500"><span>With love</span><span>${String((page-1)*10+i+1).padStart(2,'0')}</span></div><p class="serif italic text-[20px] leading-[1.08] mt-4">“${safe(n[1])}”</p><span class="text-[8px] text-stone-600 mt-auto pt-5">${safe(n[0])}</span></article>`).join('');
+        range.textContent=`${(page-1)*10+1}–${Math.min(page*10,list.length)} of ${list.length} notes`;
+        document.getElementById('pageNumbers').innerHTML=Array.from({length:pages},(_,i)=>`<button data-p="${i+1}" class="border px-2.5 py-1.5 text-[9px] ${i+1===page?'bg-[#75816d] text-white':'border-[#d8d3c5]'}">${i+1}</button>`).join('');
+        document.getElementById('prevPage').disabled=page===1;document.getElementById('nextPage').disabled=page===pages;
+        document.querySelectorAll('#pageNumbers button').forEach(b=>b.onclick=()=>{page=+b.dataset.p;draw()});
+      }
+      document.getElementById('prevPage').onclick=()=>{if(page>1){page--;draw()}};
+      document.getElementById('nextPage').onclick=()=>{if(page<pages){page++;draw()}};
+      draw();
+    }
+  } catch(err){console.warn('Wedding backend:',err);}
+})();
+</script>
+
+</body>
+</html>

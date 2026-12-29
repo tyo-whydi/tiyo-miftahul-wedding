@@ -1,4 +1,9 @@
-// Isi dengan Project URL dan anon/public key dari Supabase.
-// JANGAN PERNAH menaruh service_role key di website/browser.
-window.SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
-window.SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+const SUPABASE_URL = "https://qrmxxakuayoaemketptx.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "ISI_PUBLISHABLE_KEY_KAMU";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);

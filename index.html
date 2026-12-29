@@ -3,34 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8f6f0">
+  <meta name="theme-color" content="#FAF7F2">
   <title>Tiyo &amp; Miftahul — The Wedding</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./assets/config.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: { extend: {
-        colors: { paper:'#f8f6f0', sand:'#efecdf', ink:'#292820', olive:'#344431', sage:'#75816d', line:'#d8d3c5' },
-        fontFamily: { serif:['Cormorant Garamond','Georgia','serif'], sans:['DM Sans','Arial','sans-serif'] }
+        colors: { paper:'#FAF7F2', sand:'#efecdf', ink:'#2E312E', olive:'#344431', sage:'#7C8B7B', gold:'#C5A880', line:'#d8d3c5' },
+        fontFamily: { serif:['Cormorant Garamond','Georgia','serif'], sans:['Plus Jakarta Sans','Arial','sans-serif'] }
       }}
     }
   </script>
   <style>
-    :root{--paper:#f8f6f0;--sand:#efecdf;--ink:#292820;--olive:#344431;--line:#d8d3c5}
+    :root{--paper:#FAF7F2;--sand:#efecdf;--ink:#2E312E;--olive:#344431;--line:#d8d3c5}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;font-weight:300}
     .serif{font-family:'Cormorant Garamond',Georgia,serif}
     .eyebrow{font-size:9px;letter-spacing:.24em;text-transform:uppercase}
     .thin-line{height:1px;background:var(--line)}
     .photo{object-fit:cover;display:block;width:100%;height:100%;filter:saturate(.72)}
     .arch{border-radius:48% 48% 0 0 / 34% 34% 0 0}
     .frame{border:1px solid #d5d0c2;padding:5px;background:#fbfaf6}
-    .btn{display:inline-flex;align-items:center;gap:12px;background:#74816e;color:white;padding:11px 17px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;transition:.25s}
+    .btn{display:inline-flex;align-items:center;gap:12px;background:#7C8B7B;color:white;padding:11px 17px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;transition:.25s}
     .btn:hover{background:#52634d}
     .btn-outline{border:1px solid rgba(255,255,255,.42);padding:9px 13px;color:white;font-size:9px;letter-spacing:.1em}
     .note-card{background:#fbf9f2;border:1px solid #d7d1c1;min-height:178px;padding:15px 16px;display:flex;flex-direction:column}
@@ -51,7 +51,7 @@
     .link-admin{position:fixed;right:16px;bottom:16px;z-index:80}
     .link-admin-panel{position:fixed;right:16px;bottom:72px;z-index:81;width:min(440px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;background:#fbfaf6;border:1px solid #d8d3c5;box-shadow:0 18px 60px #201d1530}
     .admin-field{width:100%;border:1px solid #d8d3c5;background:#fffefa;padding:10px 12px;font-size:12px;outline:none}
-    .admin-field:focus{border-color:#75816d}
+    .admin-field:focus{border-color:#7C8B7B}
     .generated-link{overflow-wrap:anywhere;font-size:10px;color:#52634d}
     @media(min-width:768px){.note-card{min-height:190px}}
     @media(max-width:767px){
@@ -60,6 +60,20 @@
       .note-card{min-height:210px}
       .cover-card{min-height:530px}
     }
+
+    :root{--gold:#C5A880}
+    .eyebrow,.btn,.btn-outline,nav{font-size:11px!important}
+    [class*="text-[7px]"],[class*="text-[8px]"],[class*="text-[9px]"]{font-size:11px!important}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    .cover{background:radial-gradient(circle at 25% 20%,#C5A88055,transparent 45%),radial-gradient(circle at 80% 80%,#7C8B7B66,transparent 50%),#FAF7F2}
+    .cover-card,.note-card,.countdown-pill,#guestbookForm,#rsvpForm,.link-admin-panel{background:rgba(255,253,249,.58)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid #C5A88066!important}
+    #rsvpForm{padding:18px}
+    .seal{background:linear-gradient(135deg,#d9c29d,#C5A880 55%,#a98c62)}
+    .btn{box-shadow:inset 0 0 0 1px #C5A880}
+    .thin-line{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;will-change:transform}
+    #petals{position:fixed;inset:0;z-index:101;pointer-events:none}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#petals{display:none}.tilt{transform:none;transition:none}}
   </style>
 </head>
 <body class="antialiased">
@@ -159,7 +173,7 @@
     <!-- PHOTOBOOTH -->
     <section id="photobooth" class="bg-olive text-[#f5f1e8] py-14 md:py-16">
       <div class="max-w-[1050px] mx-auto px-6 md:px-10 grid md:grid-cols-[1.1fr_.9fr] gap-10 md:gap-14 items-center">
-        <div class="bg-[#f8f6f0] p-2 text-[#292820] max-w-[440px] mx-auto w-full shadow-xl">
+        <div class="bg-[#FAF7F2] p-2 text-[#2E312E] max-w-[440px] mx-auto w-full shadow-xl">
           <div class="camera-stage" id="cameraStage">
             <video id="cameraVideo" autoplay muted playsinline class="hidden"></video>
             <canvas id="photoCanvas"></canvas>
@@ -180,7 +194,7 @@
             <button data-filter="bw" class="filter-btn rounded-full border border-white/40 px-3 py-1.5 text-[8px]">Classic B&amp;W</button>
           </div>
           <div class="flex flex-wrap gap-2 mt-5">
-            <button id="startCamera" class="bg-[#f8f6f0] text-[#344431] px-4 py-2.5 text-[9px]">◎ &nbsp; Start Camera</button>
+            <button id="startCamera" class="bg-[#FAF7F2] text-[#344431] px-4 py-2.5 text-[9px]">◎ &nbsp; Start Camera</button>
             <button id="capturePhoto" class="btn-outline">◉ &nbsp; Capture</button>
             <a id="downloadPhoto" class="btn-outline opacity-40 pointer-events-none" download="Tiyo-Miftahul-Photobooth.png">↓ &nbsp; Download</a>
           </div>
@@ -195,9 +209,9 @@
         <div class="grid md:grid-cols-[.85fr_1.5fr] gap-8 md:gap-14 items-center">
           <div><p class="eyebrow mb-4">04 / Kindly reply</p><h2 class="serif text-5xl leading-[.9]">Will you join us?</h2><p class="text-[10px] leading-[1.8] text-stone-600 mt-4 max-w-[260px]">We would love to celebrate with you. Let us know if you can make it, and leave a note for us if you'd like.</p></div>
           <form id="rsvpForm" class="grid sm:grid-cols-2 gap-3">
-            <label class="text-[9px]">Full name<input required name="name" placeholder="First and last name" class="block w-full mt-1 bg-transparent border border-[#d8d3c5] px-2 py-2 text-[10px] outline-none focus:border-[#75816d]"></label>
+            <label class="text-[9px]">Full name<input required name="name" placeholder="First and last name" class="block w-full mt-1 bg-transparent border border-[#d8d3c5] px-2 py-2 text-[10px] outline-none focus:border-[#7C8B7B]"></label>
             <label class="text-[9px]">Attendance<select name="attendance" class="block w-full mt-1 bg-transparent border border-[#d8d3c5] px-2 py-[9px] text-[10px] outline-none w-full"><option value="" selected disabled>Select your response</option><option>Hadir</option><option>Tidak dapat hadir</option></select></label>
-            <label class="text-[9px] sm:col-span-2">Note for the couple<textarea name="note" rows="2" placeholder="Share a wish or a favorite memory..." class="block w-full mt-1 bg-transparent border border-[#d8d3c5] px-2 py-2 text-[10px] outline-none focus:border-[#75816d] resize-y"></textarea></label>
+            <label class="text-[9px] sm:col-span-2">Note for the couple<textarea name="note" rows="2" placeholder="Share a wish or a favorite memory..." class="block w-full mt-1 bg-transparent border border-[#d8d3c5] px-2 py-2 text-[10px] outline-none focus:border-[#7C8B7B] resize-y"></textarea></label>
             <div class="sm:col-span-2"><button class="btn" type="submit">Send RSVP <span>→</span></button><p id="rsvpStatus" class="text-[9px] text-stone-500 mt-2" aria-live="polite">Form demo — hubungkan ke Google Sheets/API untuk menyimpan jawaban.</p></div>
           </form>
         </div>
@@ -277,6 +291,7 @@
   function updateCountdown(){
     const target = new Date('2026-12-20T08:00:00+07:00').getTime();
     let diff = Math.max(0,target-Date.now());
+    if(!diff){const p=document.querySelector('.countdown-pill'); if(p && !p.dataset.done){p.dataset.done=1; p.innerHTML='<span class="serif text-lg">Terima kasih atas doa restunya</span>';} return;}
     const values = [Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
     ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,'0'));
   }
@@ -316,7 +331,7 @@
     ctx.filter=filterCss[selectedFilter];ctx.drawImage(video,0,0,w,h);ctx.restore();
     // Bingkai tipis ala foto cetak.
     ctx.filter='none';ctx.fillStyle='rgba(248,246,240,.94)';ctx.fillRect(0,h-44,w,44);
-    ctx.fillStyle='#292820';ctx.font=`italic ${Math.max(20,w*.035)}px Georgia`;ctx.fillText('Tiyo & Miftahul',18,h-15);
+    ctx.fillStyle='#2E312E';ctx.font=`italic ${Math.max(20,w*.035)}px Georgia`;ctx.fillText('Tiyo & Miftahul',18,h-15);
     ctx.font=`${Math.max(10,w*.012)}px Arial`;ctx.textAlign='right';ctx.fillText('20 . 12 . 2026',w-18,h-17);ctx.textAlign='left';
     video.classList.add('hidden');canvas.style.display='block';canvas.style.objectFit='cover';
     const data=canvas.toDataURL('image/png');downloadLink.href=data;downloadLink.classList.remove('opacity-40','pointer-events-none');
@@ -362,7 +377,7 @@
     const start=(currentPage-1)*perPage,items=notes.slice(start,start+perPage);
     track.innerHTML=items.map((n,i)=>`<article class="note-card snap-start shrink-0 w-[88%] sm:w-[48%] md:w-[calc((100%-24px)/3)]"><div class="flex justify-between items-center eyebrow text-[7px] text-stone-500"><span>With love</span><span>${String(start+i+1).padStart(2,'0')}</span></div><p class="serif italic text-[20px] leading-[1.08] mt-4">“${n[1]}”</p><span class="text-[8px] text-stone-600 mt-auto pt-5">${n[0]}</span></article>`).join('');
     document.getElementById('noteRange').textContent=`${String(start+1).padStart(2,'0')}–${String(start+items.length).padStart(2,'0')} of ${notes.length} notes`;
-    document.getElementById('pageNumbers').innerHTML=Array.from({length:totalPages},(_,i)=>`<button data-page="${i+1}" class="page-btn border px-2.5 py-1.5 text-[9px] ${i+1===currentPage?'bg-[#75816d] text-white border-[#75816d]':'border-[#d8d3c5]'}">${i+1}</button>`).join('');
+    document.getElementById('pageNumbers').innerHTML=Array.from({length:totalPages},(_,i)=>`<button data-page="${i+1}" class="page-btn border px-2.5 py-1.5 text-[9px] ${i+1===currentPage?'bg-[#7C8B7B] text-white border-[#7C8B7B]':'border-[#d8d3c5]'}">${i+1}</button>`).join('');
     document.getElementById('prevPage').disabled=currentPage===1;document.getElementById('nextPage').disabled=currentPage===totalPages;
     document.getElementById('prevPage').classList.toggle('opacity-40',currentPage===1);document.getElementById('nextPage').classList.toggle('opacity-40',currentPage===totalPages);
     track.scrollLeft=0;
@@ -527,7 +542,7 @@
       });
       document.getElementById('rsvpStatus').textContent=error?'Maaf, RSVP belum dapat disimpan. Silakan coba kembali.':'Terima kasih! Konfirmasi kehadiran berhasil dikirim.';
       if(!error)form.reset();
-    },{once:true});
+    });
 
     const guestbookForm=document.getElementById('guestbookForm');
     if(guestbookForm) guestbookForm.addEventListener('submit',async e=>{
@@ -550,7 +565,7 @@
         const chunk=list.slice((page-1)*10,page*10);
         track.innerHTML=chunk.map((n,i)=>`<article class="note-card snap-start shrink-0 w-[88%] sm:w-[48%] md:w-[calc((100%-24px)/3)]"><div class="flex justify-between eyebrow text-[7px] text-stone-500"><span>With love</span><span>${String((page-1)*10+i+1).padStart(2,'0')}</span></div><p class="serif italic text-[20px] leading-[1.08] mt-4">“${safe(n[1])}”</p><span class="text-[8px] text-stone-600 mt-auto pt-5">${safe(n[0])}</span></article>`).join('');
         range.textContent=`${(page-1)*10+1}–${Math.min(page*10,list.length)} of ${list.length} notes`;
-        document.getElementById('pageNumbers').innerHTML=Array.from({length:pages},(_,i)=>`<button data-p="${i+1}" class="border px-2.5 py-1.5 text-[9px] ${i+1===page?'bg-[#75816d] text-white':'border-[#d8d3c5]'}">${i+1}</button>`).join('');
+        document.getElementById('pageNumbers').innerHTML=Array.from({length:pages},(_,i)=>`<button data-p="${i+1}" class="border px-2.5 py-1.5 text-[9px] ${i+1===page?'bg-[#7C8B7B] text-white':'border-[#d8d3c5]'}">${i+1}</button>`).join('');
         document.getElementById('prevPage').disabled=page===1;document.getElementById('nextPage').disabled=page===pages;
         document.querySelectorAll('#pageNumbers button').forEach(b=>b.onclick=()=>{page=+b.dataset.p;draw()});
       }
@@ -562,5 +577,74 @@
 })();
 </script>
 
+<canvas id="petals" aria-hidden="true"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // 3D tilt (mouse saja, agar scroll sentuh tidak terganggu)
+  if(matchMedia('(hover: hover)').matches){
+    const sel='.cover-card,.note-card,#home .arch.overflow-hidden,#story figure,#wedding .flex.justify-center > div';
+    let cur=null;
+    const reset=()=>{if(cur){cur.style.setProperty('--rx','0deg');cur.style.setProperty('--ry','0deg');cur=null;}};
+    document.addEventListener('pointermove',e=>{
+      const el=e.target.closest(sel);
+      if(el!==cur) reset();
+      if(!el) return;
+      cur=el; el.classList.add('tilt');
+      const r=el.getBoundingClientRect();
+      el.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*9+'deg');
+      el.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*9+'deg');
+    });
+    document.documentElement.addEventListener('pointerleave',reset);
+  }
+
+  // Kelopak bunga 3D
+  if(!window.THREE) return;
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:document.getElementById('petals'),alpha:true,antialias:true});}catch(e){return;}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(50,1,.1,100);
+  cam.position.z=14;
+  const shape=new THREE.Shape();
+  shape.moveTo(0,-.22);
+  shape.bezierCurveTo(.22,-.1,.2,.2,.05,.22);
+  shape.lineTo(0,.16); shape.lineTo(-.05,.22);
+  shape.bezierCurveTo(-.2,.2,-.22,-.1,0,-.22);
+  const geo=new THREE.ShapeGeometry(shape,8), v=geo.attributes.position;
+  for(let i=0;i<v.count;i++) v.setZ(i,v.getX(i)*v.getX(i)*1.8); // lengkungkan kelopak
+  const mats=['#E8CFC4','#F1E3D3','#C5A880','#A9B5A6'].map(c=>new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide,transparent:true,opacity:.75}));
+  let H=7,W=7;
+  const rand=(a,b)=>a+Math.random()*(b-a);
+  const petals=Array.from({length:innerWidth<768?22:45},(_,i)=>{
+    const m=new THREE.Mesh(geo,mats[i%4]);
+    m.userData={x:rand(-1,1),fall:rand(.4,1),spin:rand(.3,1.4),phase:rand(0,6.3)};
+    m.position.set(0,rand(-7,7),rand(-4,3));
+    m.scale.setScalar(rand(.6,1.2));
+    scene.add(m); return m;
+  });
+  function resize(){
+    renderer.setSize(innerWidth,innerHeight,false);
+    cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix();
+    H=Math.tan(Math.PI*25/180)*14+1; W=H*cam.aspect;
+  }
+  addEventListener('resize',resize); resize();
+  const cvs=renderer.domElement; cvs.style.width='100%'; cvs.style.height='100%';
+  const clock=new THREE.Clock();
+  (function loop(){
+    requestAnimationFrame(loop);
+    const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
+    petals.forEach(m=>{
+      const u=m.userData;
+      m.position.y-=u.fall*dt;
+      if(m.position.y<-H) m.position.y=H;
+      m.position.x=u.x*W+Math.sin(t*.6+u.phase)*.8;
+      m.rotation.set(t*u.spin+u.phase,t*u.spin*.6,Math.sin(t+u.phase));
+    });
+    renderer.render(scene,cam);
+  })();
+})();
+</script>
 </body>
 </html>

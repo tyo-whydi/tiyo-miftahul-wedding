@@ -110,14 +110,29 @@ html.dark header,html.dark header nav{color:#f0ece2!important}
  input,select,textarea{font-size:16px!important}
 }
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M6%2062V30a26%2028%200%200%201%2052%200v32z%22%20fill%3D%22%23363E33%22/%3E%3Cpath%20d%3D%22M10%2058V30a22%2024%200%200%201%2044%200v28z%22%20fill%3D%22none%22%20stroke%3D%22%23C5A880%22%20stroke-width%3D%221.2%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23FAF7F2%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2024h22M16%2024v4M38%2024v4M27%2024v21M23%2045h8%22/%3E%3C/g%3E%3Cpath%20d%3D%22M29%2050V33l8%2011%208-11v17%22%20fill%3D%22none%22%20stroke%3D%22%23C5A880%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M32%2010l3%204-3%204-3-4z%22%20fill%3D%22%23C5A880%22/%3E%3C/svg%3E">
+<style>
+.cover{background:transparent!important;overflow:hidden}
+.curtain{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 2s cubic-bezier(.7,0,.25,1) .35s;background:repeating-linear-gradient(90deg,#4f5c48 0,#7C8B7B 34px,#8d9b89 46px,#66745f 70px,#4f5c48 92px);box-shadow:0 0 40px #0006}
+.curtain.l{left:0;border-right:3px solid #C5A880;transform-origin:left}.curtain.r{right:0;border-left:3px solid #C5A880;transform-origin:right}
+.cover .cover-card{z-index:1;background:#fffcf5ee!important;transition:opacity .5s,transform .6s}
+.cover.closed{opacity:1;visibility:hidden;transition:visibility 0s 2.4s}
+.cover.closed .cover-card{opacity:0;transform:scale(.92)}
+.cover.closed .l{transform:translateX(-101%) scaleX(.6)}.cover.closed .r{transform:translateX(101%) scaleX(.6)}
+.reveal-up{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s}.reveal-up.in{opacity:1;transform:none}
+.hero-title{background:linear-gradient(100deg,#2E312E 40%,#b8955f 50%,#2E312E 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 7s linear infinite}
+html.dark .hero-title{background-image:linear-gradient(100deg,#f0ece2 40%,#C5A880 50%,#f0ece2 60%)}
+@keyframes shine{to{background-position:-50% 0}}
+@media(prefers-reduced-motion:reduce){.curtain{transition:none}.hero-title{animation:none}.cover.closed{transition:none}}
+</style>
 </head>
 <body class="antialiased">
   <!-- Amplop pembuka -->
-  <div id="cover" class="cover">
+  <div id="cover" class="cover"><div class="curtain l" aria-hidden="true"></div><div class="curtain r" aria-hidden="true"></div>
     <div class="cover-card">
       <p class="eyebrow text-stone-500">The wedding invitation of</p>
       <div class="serif text-5xl mt-5 leading-none">Tiyo <span class="italic">&amp;</span><br>Miftahul</div>
-      <div class="seal">T/M</div>
+      <div style="margin:22px auto"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M6%2062V30a26%2028%200%200%201%2052%200v32z%22%20fill%3D%22%23363E33%22/%3E%3Cpath%20d%3D%22M10%2058V30a22%2024%200%200%201%2044%200v28z%22%20fill%3D%22none%22%20stroke%3D%22%23C5A880%22%20stroke-width%3D%221.2%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23FAF7F2%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2024h22M16%2024v4M38%2024v4M27%2024v21M23%2045h8%22/%3E%3C/g%3E%3Cpath%20d%3D%22M29%2050V33l8%2011%208-11v17%22%20fill%3D%22none%22%20stroke%3D%22%23C5A880%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M32%2010l3%204-3%204-3-4z%22%20fill%3D%22%23C5A880%22/%3E%3C/svg%3E" alt="T&amp;M" style="height:92px;width:92px;display:inline-block"></div>
       <p class="eyebrow text-stone-500 mb-2">Kepada Yth.</p>
       <h2 id="guestName" class="serif text-2xl">Tamu Undangan</h2>
       <p class="text-xs text-stone-500 mt-3">Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
@@ -129,7 +144,7 @@ html.dark header,html.dark header nav{color:#f0ece2!important}
   <audio id="weddingMusic" src="./music.mp3" loop preload="none"></audio>
   <header class="absolute top-0 inset-x-0 z-20 px-6 md:px-[104px] max-w-[1440px] mx-auto">
 <div class="h-[73px] border-b border-[#e3ddd0] flex items-center justify-between">
-<a href="#home" class="serif text-[30px] tracking-[.12em]">T/M</a>
+<a href="#home" class="serif text-[30px] tracking-[.12em]"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M6%2062V30a26%2028%200%200%201%2052%200v32z%22%20fill%3D%22%23363E33%22/%3E%3Cpath%20d%3D%22M10%2058V30a22%2024%200%200%201%2044%200v28z%22%20fill%3D%22none%22%20stroke%3D%22%23C5A880%22%20stroke-width%3D%221.2%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23FAF7F2%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2024h22M16%2024v4M38%2024v4M27%2024v21M23%2045h8%22/%3E%3C/g%3E%3Cpath%20d%3D%22M29%2050V33l8%2011%208-11v17%22%20fill%3D%22none%22%20stroke%3D%22%23C5A880%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M32%2010l3%204-3%204-3-4z%22%20fill%3D%22%23C5A880%22/%3E%3C/svg%3E" alt="T&amp;M" style="height:48px;width:48px;display:inline-block"></a>
 <nav class="hidden md:flex gap-8"><a href="#story">Cerita</a><a href="#wedding">Mempelai</a><a href="#photobooth">Photobooth</a><a href="#guestbook">Ucapan</a></nav>
 <a href="#rsvp" class="border border-[#d5cbb8] px-4 py-2 text-[11px] tracking-[.18em]">RSVP</a></div></header>
 <main>
@@ -163,7 +178,7 @@ html.dark header,html.dark header nav{color:#f0ece2!important}
 <p class="text-[15px] leading-[1.7] mt-4 max-w-[330px]">Berpose, pilih filter, lalu simpan fotonya.</p>
 <p class="text-[11px] tracking-[.24em] uppercase mt-6 mb-3">Filter</p><div class="flex flex-wrap gap-2"><button type="button" class="filter-btn rounded-full border border-[#ffffff55] px-4 py-2 text-[12px] bg-[#f2eee4] text-[#344431]" data-filter="natural">Natural</button><button type="button" class="filter-btn rounded-full border border-[#ffffff55] px-4 py-2 text-[12px] " data-filter="warm">Warm Film</button><button type="button" class="filter-btn rounded-full border border-[#ffffff55] px-4 py-2 text-[12px] " data-filter="bw">Classic B&amp;W</button></div>
 <div class="flex gap-2 mt-6"><button id="capturePhoto" class="bg-[#f8f6f0] text-[#2E312E] px-4 py-3 text-[13px]">📷&#xFE0E; Capture</button><a id="downloadPhoto" class="border border-[#ffffff66] px-4 py-3 text-[13px] opacity-40 pointer-events-none" download="Tiyo-Miftahul-Photobooth.png">↓ Download</a></div>
-<a href="photobooth.html" class="inline-block mt-3 border border-[#c5a880] px-4 py-3 text-[13px]">Bingkai &amp; strip 3 / 4 foto ↗</a><button id="startCamera" class="hidden"></button><p id="cameraStatus" class="text-[12px] mt-3 min-h-4" aria-live="polite"></p></div></div></section>
+<a href="photobooth.html" class="inline-block mt-3 border border-[#c5a880] px-4 py-3 text-[13px]">Bingkai &amp; strip 3 / 4 foto ↗</a><button id="startCamera" class="hidden"></button><div id="pbShare" style="margin:20px auto;max-width:330px;padding:16px;border:1px solid #c5a880;border-radius:18px;background:#fbf8f1;color:#2E312E;text-align:center"><p style="font-size:13px">Scan untuk membuka photobooth di HP</p><div id="pbQr" style="display:inline-block;background:#fff;padding:10px;margin:10px 0"></div><br><button type="button" id="pbCopy" style="border:1px solid #c5a880;border-radius:99px;padding:10px 18px;font-size:13px">Salin link photobooth</button></div><p id="cameraStatus" class="text-[12px] mt-3 min-h-4" aria-live="polite"></p></div></div></section>
 
 <section id="rsvp" class="pt-[72px] pb-16"><div class="max-w-[1440px] mx-auto px-6 md:px-[151px] max-lg:md:px-10">
 <div class="grid md:grid-cols-[1fr_590px] max-lg:md:grid-cols-2 gap-10 items-center"><div><p class="text-[11px] tracking-[.24em] uppercase mb-4">Konfirmasi kehadiran</p><h2 class="serif text-[50px] md:text-[66px] leading-none">Akan hadir?</h2><p class="text-[15px] leading-[1.7] mt-4 max-w-[360px] text-[#55564f]">Kabari kami apakah Anda bisa hadir, dan tinggalkan pesan bila berkenan.</p></div>
@@ -633,5 +648,22 @@ html.dark header,html.dark header nav{color:#f0ece2!important}
   try{if(localStorage.getItem('mode')==='dark')root.classList.add('dark');}catch(e){}
   document.getElementById('mode').onclick=()=>{const d=root.classList.toggle('dark');try{localStorage.setItem('mode',d?'dark':'light')}catch(e){}};
 })();
-</script></body>
+</script><script>
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.05});
+  document.querySelectorAll('main section:not(#home) > *').forEach(el=>{if(el.tagName!=='DIALOG'){el.classList.add('reveal-up');io.observe(el);}});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(()=>{
+  const url=new URL('photobooth.html',location.href).href.split(/[?#]/)[0];
+  const box=document.getElementById('pbQr');
+  if(!box||!window.QRCode)return;
+  new QRCode(box,{text:url,width:148,height:148,colorDark:'#2E312E',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  const b=document.getElementById('pbCopy');
+  b.onclick=()=>navigator.clipboard.writeText(url).then(()=>b.textContent='Tersalin',()=>prompt('Salin link:',url));
+})();
+</script>
+</body>
 </html>

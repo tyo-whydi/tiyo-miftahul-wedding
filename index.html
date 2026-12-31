@@ -126,6 +126,7 @@ html.dark .hero-title{background-image:linear-gradient(100deg,#f0ece2 40%,#C5A88
 @media(prefers-reduced-motion:reduce){.curtain{transition:none}.hero-title{animation:none}.cover.closed{transition:none}}
 </style>
 <style>#slides .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}#slides .slide.on{opacity:1}#dots button{width:10px;height:10px;border-radius:50%;background:#ffffff55}#dots button.on{background:#C5A880}</style>
+<style>html.dark .cover .cover-card{color:#2E312E}html.dark .cover .cover-card :is(h2,.serif){color:#2E312E!important}</style>
 </head>
 <body class="antialiased">
   <!-- Amplop pembuka -->
@@ -713,6 +714,20 @@ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: red
   const c=document.querySelector('[data-copy]');
   if(c&&v.bank_number){c.dataset.copy=v.bank_number;c.style.display='';}
   if(v.contact_wa){document.getElementById('contact').hidden=false;document.getElementById('wa').href='https://wa.me/'+v.contact_wa.replace(/\D/g,'').replace(/^0/,'62');}
+})();
+</script>
+<script>
+// nama panggilan dari admin, diterapkan ke seluruh halaman
+window.NICK={g:'Tiyo',b:'Miftahul'};
+(async()=>{
+  try{
+    const r=await fetch('https://qrmxxakuayoaemketptx.supabase.co/rest/v1/site_settings?select=key,value&key=in.(nick_groom,nick_bride)',{headers:{apikey:'sb_publishable_MwiaARzHc4UGcM5OOWssCA_Ifi8nuei'}});
+    (await r.json()).forEach(x=>{if(x.value)NICK[x.key==='nick_groom'?'g':'b']=x.value;});
+  }catch(e){return;}
+  const fix=t=>t.replace(/\bTiyo\b(?! Wahyudi)/gi,m=>m===m.toUpperCase()?NICK.g.toUpperCase():NICK.g).replace(/\bMiftahul\b(?! Jannah)/gi,m=>m===m.toUpperCase()?NICK.b.toUpperCase():NICK.b);
+  const run=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))continue;const v=fix(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}};
+  const all=()=>{run(document.body);const t=fix(document.title);if(t!==document.title)document.title=t;};
+  all();setTimeout(all,2500);
 })();
 </script>
 </body>

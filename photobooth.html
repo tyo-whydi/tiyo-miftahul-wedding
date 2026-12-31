@@ -1,401 +1,122 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Photobooth Tiyo &amp; Miftahul</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Fredoka:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#2f3e37;--accent:#55806a;--deep:#3f6450;--mute:#66766e;--line:#bfd8c6;--serif:'Cormorant Garamond',Georgia,serif}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:linear-gradient(160deg,#d8ebdd,#fbfaf5 45%,#dcebf5) fixed;color:var(--ink);font:14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;text-align:center;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overflow-x:hidden}
-main{position:relative;max-width:460px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom))}
-#mascot{width:120px;animation:bob 3s ease-in-out infinite}
-h1{font:italic 600 clamp(27px,8vw,36px)/1.15 var(--serif);color:var(--deep);margin:4px 0 6px}
-p{margin:0;color:var(--mute);font-size:13px}
-.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 16px;color:var(--accent);font-size:9px}
-.orn:before,.orn:after{content:'';width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
-.orn:after{transform:scaleX(-1)}
-.steps{display:flex;justify-content:center;gap:6px;margin:0 0 14px;padding:0;list-style:none}
-.steps li{flex:1;padding-top:8px;border-top:2px solid var(--line);font-size:11px;font-weight:600;color:var(--mute)}
-.steps li.now{border-color:var(--accent);color:var(--deep)}
-.card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 34px -24px rgba(47,62,55,.55);padding:14px;margin-bottom:12px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.card h2{font:600 19px var(--serif);color:var(--deep);margin:0 0 6px}
-.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-button,label.btn{min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .2s,background .2s}
-button:active,label.btn:active{transform:scale(.93)}
-button:disabled{opacity:.45}
-button:focus-visible,label.btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
-.mode.on,#frames .on,#sizes .on,#shapes .on,#shapes2 .on{background:var(--accent);border-color:var(--accent);color:#fff}
-#frames,#shapes,#shapes2,#sizes,#stickers{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;padding:3px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.bar::-webkit-scrollbar{display:none}
-#frames>*,#shapes>*,#shapes2>*,#sizes>*,#stickers>*{flex:none;white-space:nowrap}
-.cta{width:100%;min-height:54px;font-size:15px;background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 12px 24px -14px var(--deep)}
-.view{position:relative;aspect-ratio:4/3;max-height:58vh;max-width:100%;margin:0 auto;border-radius:18px;overflow:hidden;background:#cfdfd3;border:5px solid #fff;outline:1px solid var(--line)}
-.view:after{content:'';position:absolute;inset:8px;border:1px solid rgba(255,255,255,.65);border-radius:10px;pointer-events:none}
-video{width:100%;height:100%;object-fit:cover}
-video.mirror{transform:scaleX(-1)}
-#count{position:absolute;inset:0;display:grid;place-items:center;font:600 120px var(--serif);color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.45);z-index:2;pointer-events:none}
-#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3}
-.studio{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:14px 0 8px}
-.side{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--mute)}
-.side button,.side label.btn{width:52px;height:52px;padding:0;display:grid;place-items:center}
-#snap{width:80px;height:80px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--accent);color:#fff;border:4px solid #fff;box-shadow:0 0 0 2px var(--accent),0 14px 26px -12px var(--deep)}
-svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#snap svg{width:32px;height:32px}
-.link{background:none;border:0;color:var(--deep);text-decoration:underline;text-underline-offset:4px}
-#result canvas{display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:56vh;max-height:56dvh;border-radius:10px;box-shadow:0 18px 40px -22px rgba(0,0,0,.55);touch-action:none}
-.pill{display:flex;justify-content:center;gap:4px;width:max-content;max-width:100%;margin:12px auto 6px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:99px;box-shadow:0 12px 24px -16px rgba(47,62,55,.6)}
-.pill button{display:flex;align-items:center;gap:6px;border:0;padding:8px 13px}
-.pill svg{width:18px;height:18px}
-.hint{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#stickers{margin-top:10px;gap:8px}
-#stickers button{width:66px;height:66px;padding:4px;border-radius:16px;font-size:11px;line-height:1.35;white-space:normal}
-#stickers button.emo{font-size:28px}
-input.cap{width:100%;min-height:46px;margin-top:10px;padding:10px 16px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font:16px 'Plus Jakarta Sans',system-ui,sans-serif;text-align:center}
-.final{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.final .cta{display:flex;align-items:center;justify-content:center;gap:8px}
-#share{background:#fff;color:var(--deep);border:2px solid var(--accent)}
-.float{position:fixed;bottom:-40px;font-size:18px;pointer-events:none;animation:up linear infinite;opacity:.4;z-index:-1}
-@keyframes bob{50%{translate:0 -5px}}
-@keyframes up{to{transform:translateY(-110vh) rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.float{display:none}}
-</style>
-<style id="upgrade">
-html[data-theme="light"],html:not([data-theme]){
- --accent-rgb:124,139,123;--gold:#8E744C;--gold-light:#6F7F6E;--gold-deep:#6b5635;--champagne:#C5A880;
- --black:#FAF7F2;--black-2:#F4EFE6;--black-3:#FFFDF9;--white:#2E312E;--muted:#666B65;--text-soft:#474B47;--text-quote:#545954;
- --bg:#FAF7F2;--card:#FFFDF9;--ink:#2E312E;--mute:#666B65;--line:#C5A88066;--sage:#66775F;--soft:#EEF0EA;--accent:#66775F;--deep:#4F5F4D}
-html[data-theme] body,body{background-color:#FAF7F2;font-family:'Plus Jakarta Sans',sans-serif}
-html[data-theme="dark"] body{background-color:var(--bg,#0a0a0a)}
-h1,h2,h3{font-family:'Cormorant Garamond',serif;letter-spacing:.005em;text-wrap:balance}
-p{text-wrap:pretty}
-.section{padding-top:clamp(64px,9vw,104px);padding-bottom:clamp(64px,9vw,104px)}
-.btn{border-radius:999px!important;min-height:44px}
-.card,.event-card,.gift-card,.contact-card,.pb-card{background:rgba(255,253,249,.66)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #C5A88066!important;border-radius:20px!important;box-shadow:0 12px 36px #2e312e12}
-html[data-theme="dark"] .card{background:rgba(23,36,30,.7)!important}
-input,select,textarea{border-radius:12px!important;font-size:16px}
-:focus-visible{outline:2px solid #C5A880;outline-offset:3px}
-.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))!important;transition:transform .25s ease-out!important}
-#petals{display:none!important}
-#petals3d{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
-@media(prefers-reduced-motion:reduce){#petals3d{display:none}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#363E33">
+<title>Photobooth — Tiyo &amp; Miftahul</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M6%2062V30a26%2028%200%200%201%2052%200v32z%22%20fill%3D%22%23C5A880%22/%3E%3Cpath%20d%3D%22M10%2058V30a22%2024%200%200%201%2044%200v28z%22%20fill%3D%22none%22%20stroke%3D%22%23FFFDF9%22%20stroke-width%3D%221.2%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232E312E%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2024h22M16%2024v4M38%2024v4M27%2024v21M23%2045h8%22/%3E%3C/g%3E%3Cpath%20d%3D%22M29%2050V33l8%2011%208-11v17%22%20fill%3D%22none%22%20stroke%3D%22%23FFFDF9%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M32%2010l3%204-3%204-3-4z%22%20fill%3D%22%23FFFDF9%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#363E33;color:#f5f1e8;font-family:Inter,Arial,sans-serif;text-align:center;padding:20px 16px 40px}
+main{max-width:520px;margin:auto}
+h1{font:italic 500 44px/1 'Cormorant Garamond',Georgia,serif;margin:8px 0}
+.k{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#C5A880;margin:20px 0 10px}
+button,a.b{font:500 13px Inter,Arial,sans-serif;min-height:44px;padding:11px 18px;border-radius:99px;border:1px solid #C5A88099;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.on,.main{background:#f5f1e8;color:#2E312E}
+button:disabled{opacity:.4}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.card{background:#fffcf4;padding:10px;margin-top:18px;box-shadow:0 16px 40px #0005}
+.view{position:relative;aspect-ratio:4/3;background:#252b23;overflow:hidden;display:grid;place-items:center;color:#d8ddcf;font-size:13px}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#count{position:relative;z-index:2;font:500 96px 'Cormorant Garamond',serif;text-shadow:0 2px 20px #000}
+#result{display:block;max-width:100%;max-height:75vh;margin:18px auto;box-shadow:0 16px 40px #0006}
+[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <main>
-<header>
-  <canvas id="mascot" width="420" height="220" aria-label="Maskot beruang dan kelinci pengantin"></canvas>
-  <h1>Photobooth Tiyo &amp; Miftahul</h1>
-  <p>Pose yang lucu, pilih bingkai, lalu simpan fotonya 🦋</p>
-  <div class="orn" aria-hidden="true">◆</div>
-</header>
-<ol class="steps"><li class="now">1. Atur</li><li>2. Foto</li><li>3. Hias &amp; simpan</li></ol>
-
-<section id="shoot">
-  <div id="step1">
-    <div id="frameHome"><div class="card" id="frameCard"><h2>Pilih bingkai</h2><div class="bar" id="frames"></div></div></div>
-    <div class="card"><h2>Susunan foto</h2><div class="bar"><button class="mode on" data-n="3" type="button">Strip 3</button><button class="mode" data-n="4" type="button">4 foto</button><button class="mode" data-n="1" type="button">1 foto</button></div></div>
-    <div class="card"><h2>Bentuk foto</h2><div class="bar" id="shapes"></div></div>
-    <button id="toCam" class="cta" type="button">Lanjut ke kamera</button>
-  </div>
-  <div id="step2" hidden>
-    <div class="card">
-      <div class="view"><video id="cam" playsinline muted autoplay></video><div id="count" aria-live="assertive"></div><div id="flash"></div></div>
-      <div class="studio">
-        <div class="side"><button id="flip" type="button" aria-label="Balik kamera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 0 1 14-4l2 2M20 4v4h-4M20 14a8 8 0 0 1-14 4l-2-2M4 20v-4h4"/></svg></button>Balik</div>
-        <div class="side"><button id="snap" type="button" aria-label="Mulai foto" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button>Mulai foto</div>
-        <div class="side"><label class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><input id="pick" type="file" accept="image/*" multiple hidden></label>Galeri</div>
-      </div>
-      <p id="note">Izinkan akses kamera ya.</p>
-    </div>
-    <button id="back" class="link" type="button">Ubah pengaturan</button>
-  </div>
-</section>
-
-<section id="result" hidden>
-  <canvas id="out"></canvas>
-  <div class="pill" role="toolbar" aria-label="Atur stiker">
-    <button id="big" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Besarkan</button>
-    <button id="small" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>Kecilkan</button>
-    <button id="undo" type="button" aria-label="Hapus stiker terakhir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10"/></svg>Hapus</button>
-  </div>
-  <p class="hint">Geser 1 jari, cubit 2 jari untuk ukuran & putar</p>
-  <div class="bar" id="stickers"></div>
-  <input id="cap" class="cap" maxlength="34" placeholder="Tulis ucapan di fotomu" aria-label="Ucapan di foto">
-  <div id="frameSlot" style="margin-top:12px"></div>
-  <div class="card"><h2>Bentuk foto</h2><div class="bar" id="shapes2"></div><h2 style="margin-top:8px">Ukuran hasil</h2><div class="bar" id="sizes"></div></div>
-  <div class="final">
-    <button id="save" class="cta" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Simpan foto</button>
-    <button id="share" class="cta" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v7h14v-7"/></svg>Bagikan</button>
-  </div>
-  <button id="again" class="link" type="button">Foto lagi</button>
-</section>
+<img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M6%2062V30a26%2028%200%200%201%2052%200v32z%22%20fill%3D%22%23363E33%22/%3E%3Cpath%20d%3D%22M10%2058V30a22%2024%200%200%201%2044%200v28z%22%20fill%3D%22none%22%20stroke%3D%22%23C5A880%22%20stroke-width%3D%221.2%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23FAF7F2%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2024h22M16%2024v4M38%2024v4M27%2024v21M23%2045h8%22/%3E%3C/g%3E%3Cpath%20d%3D%22M29%2050V33l8%2011%208-11v17%22%20fill%3D%22none%22%20stroke%3D%22%23C5A880%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M32%2010l3%204-3%204-3-4z%22%20fill%3D%22%23C5A880%22/%3E%3C/svg%3E" alt="T&amp;M" width="64" height="64">
+<h1>Tiyo &amp; Miftahul</h1>
+<div class="k">Photobooth · 20 . 12 . 2026</div>
+<div class="card"><div class="view"><video id="video" autoplay muted playsinline></video><span id="hint">Tekan Mulai foto, lalu izinkan kamera</span><span id="count"></span></div></div>
+<div class="k">Susunan</div><div class="row" data-group="n"><button data-v="1">1 foto</button><button data-v="3" class="on">Strip 3</button><button data-v="4">Strip 4</button></div>
+<div class="k">Filter</div><div class="row" data-group="filter"><button data-v="natural" class="on">Natural</button><button data-v="warm">Warm Film</button><button data-v="bw">Classic B&amp;W</button></div>
+<div class="k">Bingkai</div><div class="row" data-group="frame"><button data-v="cream" class="on">Krem</button><button data-v="olive">Olive</button><button data-v="arch">Lengkung</button></div>
+<p class="row" style="margin-top:24px"><button id="shoot" class="main">Mulai foto</button></p>
+<p id="status" aria-live="polite" style="font-size:13px"></p>
+<canvas id="result" hidden></canvas>
+<div class="row" id="actions" hidden><a id="download" class="b main" download="Tiyo-Miftahul.png">Simpan foto</a><button id="share">Bagikan</button></div>
+<p style="margin-top:26px"><a class="b" href="index.html">← Kembali ke undangan</a></p>
 </main>
 <script>
-var NAMES = 'Tiyo & Miftahul', DATE = '20 Desember 2031';
-var FRAMES = [
-  { name: '🎞️ Film', style: 'film', bg: '#111', ink: '#f3ead3', tone: 'sepia' },
-  { name: '🎬 Sinema', style: 'cinema', bg: '#000', ink: '#fff', tone: 'teal' },
-  { name: '🖤 Noir', style: 'plain', bg: '#161616', ink: '#f4f4f4', tone: 'bw' },
-  { name: '✒️ Elegan', style: 'gold', bg: '#14201b', ink: '#dcc27a' },
-  { name: '🤍 Polaroid', style: 'plain', bg: '#fdfcf8', ink: '#333' },
-  { name: '🌿 Sage', style: 'cute', bg: '#d5e9da', ink: '#3f6450', deco: ['🌿','🌼'], pat: '🤍' },
-  { name: '🦋 Langit', style: 'cute', bg: '#d6ebf8', ink: '#35607e', deco: ['🦋','☁️'], pat: '⭐' },
-  { name: '🍯 Madu', style: 'cute', bg: '#fbefc9', ink: '#7a5a20', deco: ['🐝','🌻'], pat: '🌼' },
-  { name: '🌈 Pelangi', style: 'cute', bg: '#eef3ff', ink: '#4d5a8a', deco: ['🌈','🎈'], pat: '✨' },
-  { name: '🍓 Stroberi', style: 'cute', bg: '#fff1e6', ink: '#a63d32', deco: ['🍓','🍃'], pat: '🍓' }
-];
-var SIZES = [['Asli', 0], ['Story 9:16', 9 / 16], ['Feed 4:5', 4 / 5], ['Kotak 1:1', 1]];
-var $ = function(id){ return document.getElementById(id); };
-var frame = FRAMES[0], size = 0, view = { k: 1, x: 0, y: 0 }, count = 3, photos = [], stickers = [], stream, facing = 'user', busy = false, drag = null;
-var cv = $('out'), cx = cv.getContext('2d');
-
-function chip(box, text, fn){ var b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = function(){ fn(b); }; $(box).appendChild(b); return b; }
-function only(list, el){ list.forEach(function(x){ x.classList.toggle('on', x === el); }); }
-FRAMES.forEach(function(f){ chip('frames', f.name, function(b){ frame = f; only(Array.from($('frames').children), b); if (photos.length) render(); }); });
-$('frames').firstChild.classList.add('on');
-document.querySelectorAll('.mode').forEach(function(b){ b.onclick = function(){ if (busy) return; count = +b.dataset.n; only(Array.from(document.querySelectorAll('.mode')), b); }; });
-
-function stop(){ if (stream) stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; $('snap').disabled = true; }
-function start(){
-  stop();
-  if (!navigator.mediaDevices){ fail(); return; }
-  navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 } }, audio: false }).then(function(s){
-    stream = s; $('cam').srcObject = s; $('cam').className = facing === 'user' ? 'mirror' : '';
-    $('snap').disabled = false; $('note').textContent = 'Siap! Hitungan mundur 3 detik tiap foto.';
-  }).catch(fail);
-}
-function fail(){ $('note').textContent = 'Kamera tidak bisa dibuka. Buka di Chrome atau Safari, atau pilih foto dari galeri.'; }
-
-/* simpan foto utuh, dipotong saat digambar sesuai bentuk yang dipilih */
-function crop(src, w, h, mirror){
-  var k = Math.min(1, 1600 / Math.max(w, h)), c = document.createElement('canvas');
-  c.width = Math.round(w * k); c.height = Math.round(h * k);
-  var g = c.getContext('2d');
-  if (mirror){ g.translate(c.width, 0); g.scale(-1, 1); }
-  g.drawImage(src, 0, 0, c.width, c.height);
+const $=id=>document.getElementById(id), video=$('video'), out=$('result');
+const opt={n:'3',filter:'natural',frame:'cream'};
+const CSS={natural:'none',warm:'sepia(.3) saturate(1.1)',bw:'grayscale(1) contrast(1.08)'};
+let stream, shots=[], busy=false;
+document.querySelectorAll('[data-group] button').forEach(b=>b.onclick=()=>{
+  if(busy)return;
+  const g=b.parentNode.dataset.group; opt[g]=b.dataset.v;
+  [...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));
+  video.style.filter=CSS[opt.filter];
+  if(g!=='n'&&shots.length) draw();
+});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// potong tengah 4:3, dicerminkan seperti di layar
+function grab(){
+  const c=document.createElement('canvas'), W=960, H=720;
+  c.width=W;c.height=H;
+  const x=c.getContext('2d'), s=Math.max(W/video.videoWidth,H/video.videoHeight), w=video.videoWidth*s, h=video.videoHeight*s;
+  x.translate(W,0);x.scale(-1,1);x.drawImage(video,(W-w)/2,(H-h)/2,w,h);
   return c;
 }
-var SHAPES = [['Lebar 16:9', 16 / 9], ['Standar 4:3', 4 / 3], ['Kotak 1:1', 1], ['Panjang 3:4', 3 / 4], ['Extra panjang 9:16', 9 / 16]];
-var shape = 4 / 3;
-function shaped(p){
-  p.cuts = p.cuts || {};
-  if (p.cuts[shape]) return p.cuts[shape];
-  var c = document.createElement('canvas'); c.width = 640; c.height = Math.round(640 / shape);
-  var k = Math.max(c.width / p.width, c.height / p.height);
-  c.getContext('2d').drawImage(p, (c.width - p.width * k) / 2, (c.height - p.height * k) / 2, p.width * k, p.height * k);
-  return p.cuts[shape] = c;
-}
-var wait = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
-$('snap').onclick = async function(){
-  if (busy) return;
-  busy = true; this.disabled = true; photos = []; var v = $('cam'), n = count;
-  for (var i = 0; i < n; i++){
-    for (var s = 3; s > 0; s--){ $('count').textContent = s; await wait(800); }
-    $('count').textContent = '';
-    if (!v.videoWidth) break;
-    $('flash').animate([{ opacity: 1 }, { opacity: 0 }], 350);
-    photos.push(crop(v, v.videoWidth, v.videoHeight, facing === 'user'));
-    await wait(700);
+// filter per piksel: ctx.filter tidak jalan di Safari iPhone
+function filtered(src){
+  if(opt.filter==='natural')return src;
+  const c=document.createElement('canvas');c.width=src.width;c.height=src.height;
+  const x=c.getContext('2d');x.drawImage(src,0,0);
+  const im=x.getImageData(0,0,c.width,c.height), d=im.data;
+  for(let i=0;i<d.length;i+=4){
+    if(opt.filter==='bw'){d[i]=d[i+1]=d[i+2]=(.21*d[i]+.72*d[i+1]+.07*d[i+2]-128)*1.08+128;}
+    else{d[i]=d[i]*1.08+8;d[i+1]=d[i+1]+4;d[i+2]=d[i+2]*.86;}
   }
-  busy = false; this.disabled = false;
-  if (photos.length) done();
-};
-$('pick').onchange = async function(){
-  var files = Array.from(this.files).slice(0, 4); this.value = '';
-  if (!files.length || busy) return;
+  x.putImageData(im,0,0);return c;
+}
+function draw(){
+  const dark=opt.frame==='olive', arch=opt.frame==='arch', W=1040, pad=40, head=150, foot=150;
+  const H=head+shots.length*(720+24)+foot;
+  out.width=W;out.height=H;
+  const x=out.getContext('2d');
+  x.fillStyle=dark?'#363E33':'#FAF7F2';x.fillRect(0,0,W,H);
+  x.strokeStyle='#C5A880';x.lineWidth=4;x.strokeRect(16,16,W-32,H-32);
+  x.textAlign='center';x.fillStyle=dark?'#f5f1e8':'#2E312E';
+  x.font="italic 500 76px 'Cormorant Garamond', Georgia, serif";x.fillText('Tiyo & Miftahul',W/2,105);
+  shots.forEach((s,i)=>{
+    const y=head+i*744;
+    x.save();
+    if(arch){x.beginPath();x.moveTo(pad,y+720);x.lineTo(pad,y+260);x.ellipse(W/2,y+260,480,260,0,Math.PI,0);x.lineTo(W-pad,y+720);x.closePath();x.clip();}
+    x.drawImage(filtered(s),pad,y,960,720);x.restore();
+  });
+  x.font='30px Inter, Arial';x.fillText('20 . 12 . 2026',W/2,H-62);
+  out.hidden=false;$('actions').hidden=false;
+  $('download').href=out.toDataURL('image/png');
+}
+$('shoot').onclick=async()=>{
+  if(busy)return; busy=true; $('shoot').disabled=true;
   try{
-    photos = [];
-    for (var f of files){
-      var img = new Image(); img.src = URL.createObjectURL(f); await img.decode();
-      photos.push(crop(img, img.naturalWidth, img.naturalHeight, false)); URL.revokeObjectURL(img.src);
+    if(!stream){
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});
+      video.srcObject=stream;await video.play();$('hint').hidden=true;
+      while(!video.videoWidth)await wait(100);
     }
-    done();
-  }catch(e){ $('note').textContent = 'Foto itu tidak bisa dibuka, coba foto lain.'; }
+    shots=[];out.hidden=true;$('actions').hidden=true;
+    for(let i=0;i<+opt.n;i++){
+      $('status').textContent=`Foto ${i+1} dari ${opt.n}`;
+      for(let t=3;t>0;t--){$('count').textContent=t;await wait(900);}
+      $('count').textContent='';shots.push(grab());await wait(400);
+    }
+    await document.fonts.ready;draw();
+    $('status').textContent='Selesai. Ganti bingkai atau filter kalau mau, lalu simpan.';
+    $('shoot').textContent='Foto ulang';out.scrollIntoView({behavior:'smooth'});
+  }catch(e){$('status').textContent='Kamera tidak bisa dibuka. Izinkan akses kamera, dan buka lewat Chrome atau Safari.';}
+  busy=false;$('shoot').disabled=false;$('count').textContent='';
 };
-function done(){
-  stickers = []; $('cap').value = ''; stop(); $('shoot').hidden = true; $('result').hidden = false; render(); scrollTo(0, 0);
-  for (var i = 0; i < 40; i++){
-    var c = document.createElement('span'); c.textContent = ['🎉','🤍','✨','🌼'][i % 4];
-    c.style.cssText = 'position:fixed;top:-30px;z-index:9;pointer-events:none;font-size:20px;left:' + Math.random() * 100 + '%';
-    document.body.appendChild(c);
-    c.animate([{ transform: 'none' }, { transform: 'translateY(105vh) rotate(' + Math.random() * 500 + 'deg)' }], { duration: 1600 + Math.random() * 1600, delay: Math.random() * 500, fill: 'forwards' }).onfinish = c.remove.bind(c);
-  }
-}
-
-function text(t, x, y, font, color){ cx.font = font; cx.fillStyle = color || frame.ink; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t, x, y); }
-/* warna film: dihitung per piksel supaya jalan juga di iPhone */
-function toned(p, tone){
-  if (!tone) return p;
-  p.cache = p.cache || {};
-  if (p.cache[tone]) return p.cache[tone];
-  var c = document.createElement('canvas'); c.width = p.width; c.height = p.height;
-  var g = c.getContext('2d'); g.drawImage(p, 0, 0);
-  var im = g.getImageData(0, 0, c.width, c.height), d = im.data;
-  for (var i = 0; i < d.length; i += 4){
-    var r = d[i], gr = d[i+1], b = d[i+2], l = .3 * r + .59 * gr + .11 * b;
-    if (tone === 'bw'){ d[i] = d[i+1] = d[i+2] = (l - 128) * 1.18 + 128; }
-    else if (tone === 'sepia'){ d[i] = l * 1.08 + 14; d[i+1] = l * .95 + 8; d[i+2] = l * .76 + 8; }
-    else { d[i] = r * .9 + (l > 128 ? 24 : 0); d[i+1] = gr * .98 + 4; d[i+2] = b * .9 + (l < 128 ? 26 : 0); }
-  }
-  g.putImageData(im, 0, 0);
-  return p.cache[tone] = c;
-}
-function render(){
-  var st = frame.style, n = photos.length, ph = Math.round((st === 'cinema' ? 720 : 640) / shape), step = ph + (st === 'cinema' ? 35 : 20), W = 720, H = 150 + n * step + (st === 'cute' ? 300 : 190);
-  var ratio = SIZES[size][1];
-  cv.width = ratio ? 1080 : W; cv.height = ratio ? Math.round(1080 / ratio) : H;
-  view.k = Math.min(cv.width / W, cv.height / H); view.x = (cv.width - W * view.k) / 2; view.y = (cv.height - H * view.k) / 2;
-  cx.setTransform(1, 0, 0, 1, 0, 0);
-  cx.fillStyle = frame.bg; cx.fillRect(0, 0, cv.width, cv.height);
-  cx.setTransform(view.k, 0, 0, view.k, view.x, view.y);
-  if (st === 'cute'){
-    cx.globalAlpha = .35;
-    for (var py = 30, row = 0; py < H; py += 86, row++) for (var k = 0; k < 8; k++) text(frame.pat, k * 90 + (row % 2 ? 58 : 16), py, '22px serif');
-    cx.globalAlpha = 1;
-  }
-  if (st === 'film') for (var hy = 14; hy < H; hy += 46){ cx.fillStyle = '#f3ead3'; cx.fillRect(6, hy, 18, 26); cx.fillRect(696, hy, 18, 26); }
-  if (st === 'gold'){ cx.strokeStyle = frame.ink; cx.lineWidth = 3; cx.strokeRect(12, 12, W - 24, H - 24); cx.lineWidth = 1; cx.strokeRect(22, 22, W - 44, H - 44); }
-  var title = st === 'cute' ? '50px Pacifico, cursive' : st === 'cinema' ? '600 46px Georgia' : 'italic 52px Georgia';
-  text(st === 'cinema' ? 'T & M  —  THE WEDDING' : NAMES, 360, 68, title);
-  text(st === 'film' ? '● REC  •  35MM' : st === 'cinema' ? 'A film by Tiyo & Miftahul' : 'Our Wedding Day', 360, 118, '22px Georgia');
-  photos.forEach(function(p, i){
-    var y = 150 + i * step, img = toned(shaped(p), frame.tone);
-    if (st === 'cinema'){ cx.drawImage(img, 0, y, 720, ph); return; }
-    if (st === 'gold'){ cx.strokeStyle = frame.ink; cx.lineWidth = 3; cx.strokeRect(32, y - 8, 656, ph + 16); }
-    else { cx.fillStyle = st === 'film' ? '#000' : '#fff'; cx.fillRect(30, y - 10, 660, ph + 20); }
-    cx.drawImage(img, 40, y);
-    if (st === 'film') text(DATE, 560, y + ph - 30, '600 24px monospace', '#ffb347');
-    if (st === 'cute'){ text(frame.deco[i % 2], 46, y + 6, '56px serif'); text(frame.deco[(i + 1) % 2], 674, y + ph - 6, '56px serif'); }
-  });
-  var foot = 150 + n * step, cap = $('cap').value.trim();
-  if (st === 'cute'){ couple(cx, 360, foot + 88, .9); foot += 130; }
-  text(cap || (st === 'cinema' ? '"Selamanya dimulai hari ini."' : 'Selamat berbahagia'), 360, foot + 65, st === 'cute' ? '600 34px Fredoka, sans-serif' : 'italic 32px Georgia');
-  text(DATE, 360, foot + 125, '26px Georgia');
-  stickers.forEach(function(s){ cx.save(); cx.translate(s.x, s.y); cx.rotate(s.r || 0); cx.scale(s.z, s.z); if (DRAWN[s.e]) DRAWN[s.e](cx); else text(s.e, 0, 0, '110px serif', '#000'); cx.restore(); });
-}
-SHAPES.forEach(function(sh){
-  var b = chip('shapes', sh[0], function(el){
-    shape = sh[1]; only(Array.from($('shapes').children), el); only(Array.from($('shapes2').children), $('shapes2').children[SHAPES.indexOf(sh)]); apply();
-  });
-  chip('shapes2', sh[0], function(){ b.click(); });
+$('share').onclick=()=>out.toBlob(async b=>{
+  const f=new File([b],'Tiyo-Miftahul.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});
+  else $('download').click();
 });
-function apply(){ document.querySelector('.view').style.aspectRatio = shape; if (photos.length) render(); }
-[1].forEach(function(){ $('shapes').children[1].classList.add('on'); $('shapes2').children[1].classList.add('on'); });
-SIZES.forEach(function(z, i){ chip('sizes', z[0], function(b){ size = i; only(Array.from($('sizes').children), b); render(); }); });
-$('sizes').firstChild.classList.add('on');
-['🐰 Telinga','🐻 Telinga','☺️ Pipi','👑','🕶️','🎀','💖','🌸','🦋','💍','🎉','😘'].forEach(function(e){
-  chip('stickers', e, function(){ stickers.push({ e: e, x: 360, y: 260, z: 1 }); render(); });
-});
-function resize(k){ var s = stickers[stickers.length - 1]; if (s){ s.z = Math.min(3, Math.max(.4, s.z * k)); render(); } }
-$('big').onclick = function(){ resize(1.2); };
-$('small').onclick = function(){ resize(1 / 1.2); };
-$('cap').oninput = render;
-function point(ev){ var r = cv.getBoundingClientRect(); return { x: ((ev.clientX - r.left) * cv.width / r.width - view.x) / view.k, y: ((ev.clientY - r.top) * cv.height / r.height - view.y) / view.k }; }
-/* satu jari: geser. dua jari: besar-kecilkan dan putar */
-var fingers = new Map(), pinch = null;
-function near(p){ return stickers.slice().reverse().find(function(s){ return Math.hypot(s.x - p.x, s.y - p.y) < Math.max(90, 100 * s.z); }); }
-function pick(s){ stickers.splice(stickers.indexOf(s), 1); stickers.push(s); }
-function pair(){ var a = Array.from(fingers.values()); return { d: Math.hypot(a[1].x - a[0].x, a[1].y - a[0].y), a: Math.atan2(a[1].y - a[0].y, a[1].x - a[0].x), x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 }; }
-cv.onpointerdown = function(ev){
-  if (!stickers.length) return;
-  var p = point(ev); fingers.set(ev.pointerId, p); cv.setPointerCapture(ev.pointerId);
-  if (fingers.size === 1){
-    var hit = near(p); if (hit) pick(hit);
-    drag = hit ? { s: hit, dx: hit.x - p.x, dy: hit.y - p.y } : null;
-  } else if (fingers.size === 2){
-    var m = pair(), s = drag ? drag.s : (near(m) || stickers[stickers.length - 1]);
-    pick(s); pinch = { s: s, d: m.d || 1, a: m.a, z: s.z, r: s.r || 0 }; drag = null;
-  }
-  render();
-};
-cv.onpointermove = function(ev){
-  if (!fingers.has(ev.pointerId)) return;
-  var p = point(ev); fingers.set(ev.pointerId, p);
-  if (pinch && fingers.size > 1){
-    var m = pair();
-    pinch.s.z = Math.min(4, Math.max(.3, pinch.z * m.d / pinch.d));
-    pinch.s.r = pinch.r + m.a - pinch.a;
-  } else if (drag){ drag.s.x = p.x + drag.dx; drag.s.y = p.y + drag.dy; }
-  render();
-};
-cv.onpointerup = cv.onpointercancel = function(ev){ fingers.delete(ev.pointerId); pinch = null; drag = null; };
-document.addEventListener('gesturestart', function(e){ if (e.target === cv) e.preventDefault(); });
-function touch(){ cv.style.touchAction = stickers.length ? 'none' : 'auto'; }
-['click','pointerup'].forEach(function(n){ document.addEventListener(n, function(){ setTimeout(touch); }); });
-touch();
-
-function blob(){ return new Promise(function(r){ cv.toBlob(r, 'image/jpeg', .92); }); }
-async function save(){
-  var a = document.createElement('a'); a.href = URL.createObjectURL(await blob()); a.download = 'photobooth-tiyo-miftahul.jpg'; a.click();
-}
-$('save').onclick = save;
-$('share').onclick = async function(){
-  var file = new File([await blob()], 'photobooth-tiyo-miftahul.jpg', { type: 'image/jpeg' });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: 'Photobooth ' + NAMES }).catch(function(){});
-  else save();
-};
-$('undo').onclick = function(){ stickers.pop(); render(); };
-$('again').onclick = function(){ photos = []; $('result').hidden = true; $('shoot').hidden = false; start(); };
-/* ---------- gambar lucu ---------- */
-function oval(g, x, y, rx, ry, color, rot){ g.beginPath(); g.ellipse(x, y, rx, ry, rot || 0, 0, 6.3); g.fillStyle = color; g.fill(); }
-function face(g, x, y, fur){
-  oval(g, x, y, 62, 56, fur);
-  oval(g, x - 22, y - 4, 7, 9, '#2f2a28'); oval(g, x + 22, y - 4, 7, 9, '#2f2a28');
-  oval(g, x - 20, y - 7, 2.5, 3, '#fff'); oval(g, x + 24, y - 7, 2.5, 3, '#fff');
-  oval(g, x - 38, y + 16, 12, 8, '#ffb3a7'); oval(g, x + 38, y + 16, 12, 8, '#ffb3a7');
-  g.beginPath(); g.arc(x, y + 12, 11, .2, 2.94); g.lineWidth = 4; g.strokeStyle = '#2f2a28'; g.lineCap = 'round'; g.stroke();
-}
-function couple(g, cxm, cym, z){
-  g.save(); g.translate(cxm, cym); g.scale(z, z);
-  oval(g, -122, -42, 22, 22, '#b9845a'); oval(g, -38, -42, 22, 22, '#b9845a'); face(g, -80, 0, '#c99668');
-  g.fillStyle = '#2f3e37'; g.beginPath(); g.moveTo(-80, 58); g.lineTo(-106, 44); g.lineTo(-106, 74); g.lineTo(-80, 60); g.lineTo(-54, 74); g.lineTo(-54, 44); g.fill();
-  oval(g, 56, -68, 17, 42, '#e0cfc4', -.2); oval(g, 104, -68, 17, 42, '#e0cfc4', .2); oval(g, 80, 0, 64, 58, '#e0cfc4');
-  oval(g, 56, -68, 15, 40, '#fff', -.2); oval(g, 104, -68, 15, 40, '#fff', .2);
-  oval(g, 56, -66, 7, 26, '#ffc9c0', -.2); oval(g, 104, -66, 7, 26, '#ffc9c0', .2);
-  face(g, 80, 0, '#fffaf6');
-  [-30, 0, 30].forEach(function(dx){ oval(g, 80 + dx, -50, 13, 13, '#8fb19a'); oval(g, 80 + dx, -50, 5, 5, '#fbe08a'); });
-  g.font = '40px serif'; g.textAlign = 'center'; g.fillStyle = '#000'; g.fillText('💗', 0, -40);
-  g.restore();
-}
-var DRAWN = {
-  '🐰 Telinga': function(g){ [-60, 60].forEach(function(x){ oval(g, x, 0, 34, 100, '#fff', x / 300); oval(g, x, 6, 17, 70, '#ffc9c0', x / 300); }); },
-  '🐻 Telinga': function(g){ [-95, 95].forEach(function(x){ oval(g, x, 0, 50, 50, '#b9845a'); oval(g, x, 4, 27, 27, '#f2c9a0'); }); },
-  '☺️ Pipi': function(g){ [-85, 85].forEach(function(x){ oval(g, x, 0, 34, 21, 'rgba(255,120,120,.55)'); }); }
-};
-couple($('mascot').getContext('2d'), 210, 125, 1.15);
-['🤍','🦋','🌼','✨','💚','🌿','🎈','🤍'].forEach(function(e, i){
-  var f = document.createElement('span'); f.className = 'float'; f.textContent = e;
-  f.style.left = (i * 12.5 + 3) + '%'; f.style.animationDuration = (9 + i % 4 * 3) + 's'; f.style.animationDelay = (-i * 1.7) + 's';
-  document.body.appendChild(f);
-});
-if (document.fonts) document.fonts.load('50px Pacifico').then(function(){ if (photos.length) render(); });
-/* ---------- alur langkah ---------- */
-function step(n){
-  document.querySelectorAll('.steps li').forEach(function(li, i){ li.classList.toggle('now', i === n - 1); });
-  $('step1').hidden = n !== 1; $('step2').hidden = n !== 2;
-  (n === 3 ? $('frameSlot') : $('frameHome')).appendChild($('frameCard'));
-  scrollTo(0, 0);
-}
-$('toCam').onclick = function(){ step(2); if (stream) $('cam').play(); else start(); };
-$('back').onclick = function(){ if (!busy) step(1); };
-new MutationObserver(function(){ step($('result').hidden ? 2 : 3); }).observe($('result'), { attributes: true, attributeFilter: ['hidden'] });
-Array.from($('stickers').children).forEach(function(b){ if (b.textContent.length < 4) b.classList.add('emo'); });
-</script>
-<a href="index.html" style="display:block;width:max-content;margin:14px auto;padding:10px 18px;border:1px solid #c5a880;border-radius:99px;background:#fbf8f1;color:#2E312E;font-size:13px;text-decoration:none;position:relative;z-index:5">← Kembali ke undangan</a><div id="pbShare" style="margin:20px auto;max-width:330px;padding:16px;border:1px solid #c5a880;border-radius:18px;background:#fbf8f1;color:#2E312E;text-align:center"><p style="font-size:13px">Scan untuk membuka photobooth di HP</p><div id="pbQr" style="display:inline-block;background:#fff;padding:10px;margin:10px 0"></div><br><button type="button" id="pbCopy" style="border:1px solid #c5a880;border-radius:99px;padding:10px 18px;font-size:13px">Salin link photobooth</button></div><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-(()=>{
-  const url=new URL('photobooth.html',location.href).href.split(/[?#]/)[0];
-  const box=document.getElementById('pbQr');
-  if(!box||!window.QRCode)return;
-  new QRCode(box,{text:url,width:148,height:148,colorDark:'#2E312E',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
-  const b=document.getElementById('pbCopy');
-  b.onclick=()=>navigator.clipboard.writeText(url).then(()=>b.textContent='Tersalin',()=>prompt('Salin link:',url));
-})();
 </script>
 </body>
 </html>

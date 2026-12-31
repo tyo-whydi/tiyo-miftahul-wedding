@@ -79,7 +79,7 @@ table{width:100%;border-collapse:collapse}
     <div class="grid sm:grid-cols-3 gap-3"><div class="stat"><p class="text-xs muted">Total tamu</p><b id="statGuests" class="serif text-4xl">—</b></div><div class="stat"><p class="text-xs muted">Konfirmasi hadir</p><b id="statAttending" class="serif text-4xl">—</b></div><div class="stat"><p class="text-xs muted">Ucapan masuk</p><b id="statNotes" class="serif text-4xl">—</b></div></div>
     <div class="panel p-5 mt-5"><h2 class="serif text-2xl">Mulai mengelola</h2><p class="text-xs muted mt-1">Ubah foto, informasi acara, dan bagikan link personal kepada tamu.</p><div class="flex flex-wrap gap-2 mt-4"><button class="btn" data-goto="media">Kelola Foto</button><button class="btn2" data-goto="guests">Buat Link Tamu</button><button class="btn2" data-goto="content">Edit Mempelai</button></div></div>
    </section>
-   <section id="tab-content" class="tab">
+   <section id="tab-content" class="tab"><div class="panel p-5 mb-5"><h2 class="serif text-2xl">Orang tua, lokasi, rekening</h2><p class="text-xs muted mt-1">Kolom kosong tidak mengubah isi undangan.</p><div class="grid sm:grid-cols-2 gap-3 mt-3"><label class="text-xs">Orang tua mempelai pria<input class="field w-full mt-1" data-x="groom_parents"></label><label class="text-xs">Orang tua mempelai wanita<input class="field w-full mt-1" data-x="bride_parents"></label><label class="text-xs">Tempat akad<input class="field w-full mt-1" data-x="akad_place"></label><label class="text-xs">Alamat akad<input class="field w-full mt-1" data-x="akad_address"></label><label class="text-xs">Tempat resepsi<input class="field w-full mt-1" data-x="resepsi_place"></label><label class="text-xs">Alamat resepsi<input class="field w-full mt-1" data-x="resepsi_address"></label><label class="text-xs">Nama bank<input class="field w-full mt-1" data-x="bank_name"></label><label class="text-xs">Nomor rekening<input class="field w-full mt-1" data-x="bank_number"></label><label class="text-xs">Atas nama<input class="field w-full mt-1" data-x="bank_holder"></label><label class="text-xs">No. WhatsApp kontak<input class="field w-full mt-1" data-x="contact_wa"></label></div><button type="button" id="xSave" class="btn mt-4">Simpan</button></div>
     <div class="panel p-5 md:p-7"><h2 class="serif text-3xl">Konten & Mempelai</h2><p class="text-xs muted mt-1 mb-5">Informasi utama yang tampil pada undangan.</p>
      <form id="contentForm" class="grid md:grid-cols-2 gap-4">
       <label class="text-xs">Nama mempelai pria<input class="field mt-1" name="groom_name"></label><label class="text-xs">Nama mempelai wanita<input class="field mt-1" name="bride_name"></label>
@@ -90,7 +90,7 @@ table{width:100%;border-collapse:collapse}
      </form>
     </div>
    </section>
-   <section id="tab-media" class="tab">
+   <section id="tab-media" class="tab"><div class="panel p-5 mb-5"><h2 class="serif text-2xl">Foto slideshow</h2><div class="grid sm:grid-cols-2 gap-3 mt-3"><label class="text-xs">Slide 1<input type="file" accept="image/*" class="field w-full mt-1" data-slide="slide_1"></label><label class="text-xs">Slide 2<input type="file" accept="image/*" class="field w-full mt-1" data-slide="slide_2"></label><label class="text-xs">Slide 3<input type="file" accept="image/*" class="field w-full mt-1" data-slide="slide_3"></label><label class="text-xs">Slide 4<input type="file" accept="image/*" class="field w-full mt-1" data-slide="slide_4"></label><label class="text-xs">Slide 5<input type="file" accept="image/*" class="field w-full mt-1" data-slide="slide_5"></label></div></div>
     <div class="panel p-5 md:p-7"><h2 class="serif text-3xl">Foto & Musik</h2><p class="text-xs muted mt-1 mb-5">Upload file ke Supabase Storage. Maksimal foto 8 MB, audio 15 MB.</p>
      <div id="mediaGrid" class="grid sm:grid-cols-2 gap-4">
       <div class="border border-[#e2ddcf] rounded-lg p-4"><p class="text-xs font-semibold">Foto Cover</p><img id="preview-hero_photo" class="w-full h-36 object-cover rounded mt-3 hidden"><input type="file" accept="image/*" data-media="hero_photo" class="mt-3 text-xs w-full"><button class="btn mt-3" data-upload="hero_photo">Upload Foto</button></div>
@@ -111,7 +111,9 @@ table{width:100%;border-collapse:collapse}
    <section id="tab-theme" class="tab">
     <div class="panel p-5 md:p-7"><h2 class="serif text-3xl">Tema Website</h2><form id="themeForm" class="grid md:grid-cols-2 gap-4 mt-5"><label class="text-xs">Warna utama<input type="color" name="primary_color" value="#344431" class="field h-11 mt-1"></label><label class="text-xs">Warna latar<input type="color" name="background_color" value="#f8f6f0" class="field h-11 mt-1"></label><label class="text-xs">Font judul<select name="heading_font" class="field mt-1"><option value="Cormorant Garamond">Cormorant Garamond</option><option value="Playfair Display">Playfair Display</option><option value="Libre Baskerville">Libre Baskerville</option></select></label><div class="flex items-end"><button class="btn">Simpan Tema</button></div></form><p class="text-[10px] muted mt-4">Warna dan font disimpan di database. Penerapan tema ke seluruh komponen dapat disempurnakan pada tahap styling berikutnya.</p></div>
    </section>
-   <section id="tab-guests" class="tab"><div class="panel p-5 mb-5"><h2 class="serif text-2xl">Template pesan WhatsApp</h2><p class="text-xs muted mt-1">Gunakan {nama} dan {link}. Keduanya diisi otomatis untuk tiap tamu.</p><div id="tplPresets" class="flex flex-wrap gap-2 mt-3"></div><textarea id="tplText" rows="9" class="field mt-3"></textarea><button type="button" id="tplSave" class="btn mt-3">Simpan template</button></div>
+   <section id="tab-guests" class="tab"><div class="panel p-5 mb-5" style="border-top:4px solid #C5A880"><h2 class="serif text-2xl">Impor &amp; kirim massal</h2><p class="text-xs muted mt-1">File Excel/CSV: kolom Nama dan No WA (opsional). Nomor WA hanya tersimpan di perangkat ini.</p>
+<div class="flex flex-wrap gap-2 mt-3"><label class="btn2" style="cursor:pointer">Pilih Excel / CSV<input id="impFile" type="file" accept=".xlsx,.xls,.csv" hidden></label><button type="button" id="impContacts" class="btn2">Ambil dari kontak HP</button><button type="button" id="impNext" class="btn">Kirim WA berikutnya</button></div><p id="impInfo" class="text-xs muted mt-2" aria-live="polite"></p></div>
+<dialog id="qrBox" style="border:0;border-radius:18px;padding:22px;text-align:center"><p id="qrName" class="serif text-2xl mb-3"></p><div id="qrImg" style="display:inline-block;background:#fff;padding:8px"></div><br><button type="button" class="btn2 mt-3" id="qrSave">Unduh QR</button> <button type="button" class="btn2 mt-3" onclick="qrBox.close()">Tutup</button></dialog><div class="panel p-5 mb-5"><h2 class="serif text-2xl">Template pesan WhatsApp</h2><p class="text-xs muted mt-1">Gunakan {nama} dan {link}. Keduanya diisi otomatis untuk tiap tamu.</p><div id="tplPresets" class="flex flex-wrap gap-2 mt-3"></div><textarea id="tplText" rows="9" class="field mt-3"></textarea><button type="button" id="tplSave" class="btn mt-3">Simpan template</button></div>
     <div class="panel p-5 md:p-7"><h2 class="serif text-3xl">Daftar Tamu & Link</h2><p class="text-xs muted mt-1">Masukkan satu nama per baris untuk membuat beberapa link sekaligus.</p><textarea id="bulkNames" class="field mt-4" rows="5" placeholder="Andi Saputra&#10;Budi Santoso&#10;Siti Aulia"></textarea><div class="flex flex-wrap gap-2 mt-3"><button id="addGuests" class="btn">Simpan Tamu & Buat Link</button><button id="copyGuestLinks" class="btn2">Salin Semua Link</button><a href="./index.html" target="_blank" class="btn2">Buka Undangan</a></div><div id="guestLinks" class="mt-5 space-y-2"></div><div class="overflow-x-auto mt-6"><table class="w-full text-xs"><thead><tr class="text-left border-b"><th class="py-2">Nama</th><th>Link personal</th><th>Status</th><th></th></tr></thead><tbody id="guestRows"></tbody></table></div></div>
    </section>
    <section id="tab-rsvp" class="tab"><div class="panel p-5 md:p-7"><div class="flex justify-between items-center"><h2 class="serif text-3xl">RSVP Masuk</h2><button id="refreshRsvp" class="btn2">Refresh</button></div><div class="overflow-x-auto mt-5"><table class="w-full text-xs"><thead><tr class="text-left border-b"><th class="py-2">Nama</th><th>Kehadiran</th><th>Catatan</th><th>Tanggal</th></tr></thead><tbody id="rsvpRows"></tbody></table></div></div></section>
@@ -190,6 +192,76 @@ function decorate(){
   if(document.querySelector('#guestRows tr'))load();
 }
 new MutationObserver(decorate).observe(document.getElementById('guestRows'),{childList:true});
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(()=>{
+const el=id=>document.getElementById(id), info=t=>el('impInfo').textContent=t;
+const phones=()=>{try{return JSON.parse(localStorage.getItem('guest_phones'))||{}}catch(e){return {}}};
+const wa=p=>{const d=String(p||'').replace(/\D/g,'');return d.startsWith('0')?'62'+d.slice(1):d.startsWith('8')?'62'+d:d;};
+async function add(list){
+  const map=new Map(list.filter(g=>g.name).map(g=>[g.name,g]));
+  if(!map.size)return info('Tidak ada nama yang terbaca.');
+  const ph=phones();map.forEach(g=>{if(g.phone)ph[g.name]=wa(g.phone)});
+  try{localStorage.setItem('guest_phones',JSON.stringify(ph))}catch(e){}
+  const {error}=await db.from('guests').upsert([...map.keys()].map(name=>({name})),{onConflict:'name'});
+  if(error)return info(error.message);
+  info(map.size+' tamu tersimpan.');loadGuests();
+}
+el('impFile').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(!window.XLSX)return info('Pembaca Excel belum termuat. Periksa internet.');
+  const buf=await f.arrayBuffer();
+  const wb=/\.csv$/i.test(f.name)?XLSX.read(new TextDecoder().decode(buf),{type:'string',raw:true}):XLSX.read(buf);
+  let rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false});
+  if(rows[0]&&/nama|name/i.test(rows[0][0]))rows=rows.slice(1);
+  await add(rows.map(r=>({name:String(r[0]||'').trim(),phone:r[1]})));e.target.value='';
+};
+el('impContacts').onclick=async()=>{
+  if(!navigator.contacts?.select)return info('Ambil kontak hanya didukung Chrome di Android. Gunakan Excel/CSV.');
+  try{const c=await navigator.contacts.select(['name','tel'],{multiple:true});await add(c.map(x=>({name:(x.name?.[0]||'').trim(),phone:x.tel?.[0]})));}catch(e){info('Pemilihan kontak dibatalkan.');}
+};
+const linkOf=r=>r.querySelector('a[href*="?to="]');
+const nameOf=r=>r.cells[0].textContent.trim();
+async function send(r){
+  const name=nameOf(r), link=linkOf(r).href, tpl=el('tplText').value;
+  window.open('https://wa.me/'+(phones()[name]||'')+'?text='+encodeURIComponent(tpl.split('{nama}').join(name).split('{link}').join(link)),'_blank','noopener');
+  const {error}=await db.from('guests').update({invitation_status:'Terkirim'}).eq('name',name);
+  if(!error)loadGuests();
+}
+el('impNext').onclick=()=>{
+  const r=[...document.querySelectorAll('#guestRows tr')].reverse().find(r=>linkOf(r)&&!/terkirim/i.test(r.textContent.replace(nameOf(r),'').replace(/belum dikirim/i,'')));
+  if(!r)return info('Semua tamu sudah ditandai terkirim.');
+  info('Membuka WhatsApp untuk '+nameOf(r));send(r);
+};
+function qrButtons(){
+  document.querySelectorAll('#guestRows tr').forEach(r=>{
+    if(!linkOf(r)||r.querySelector('.qr'))return;
+    const w=r.querySelector('.wa');if(w)w.onclick=()=>send(r);
+    const b=document.createElement('button');b.type='button';b.className='qr btn2 mr-2';b.textContent='QR';
+    b.onclick=()=>{el('qrName').textContent=nameOf(r);el('qrImg').innerHTML='';new QRCode(el('qrImg'),{text:linkOf(r).href,width:220,height:220});el('qrBox').showModal();};
+    r.cells[r.cells.length-1].prepend(b);
+  });
+}
+new MutationObserver(()=>setTimeout(qrButtons)).observe(el('guestRows'),{childList:true});
+el('qrSave').onclick=()=>{const c=el('qrImg').querySelector('canvas');if(!c)return;const x=document.createElement('a');x.href=c.toDataURL('image/png');x.download='QR-'+el('qrName').textContent+'.png';x.click();};
+})();
+</script>
+<script>
+(()=>{
+  let done=false;
+  async function fill(){if(done||!db)return;const {data}=await db.from('site_settings').select('key,value');done=true;(data||[]).forEach(r=>{const e=document.querySelector('[data-x="'+r.key+'"]');if(e)e.value=r.value;});}
+  document.querySelectorAll('[data-tab="content"],[data-goto="content"]').forEach(b=>b.addEventListener('click',fill));
+  document.getElementById('xSave').onclick=async()=>{
+    const rows=[...document.querySelectorAll('[data-x]')].filter(e=>e.value.trim()||done).map(e=>({key:e.dataset.x,value:e.value.trim()}));
+    const {error}=await db.from('site_settings').upsert(rows,{onConflict:'key'});
+    notice(error?error.message:'Tersimpan. Refresh undangan untuk melihatnya.',!error);
+  };
+  document.querySelectorAll('[data-slide]').forEach(i=>i.onchange=async()=>{
+    try{notice('Mengunggah…');await uploadFile(i.files[0],i.dataset.slide);notice('Foto slide tersimpan.');}catch(e){notice(e.message,false);}
+  });
 })();
 </script>
 </body></html>
